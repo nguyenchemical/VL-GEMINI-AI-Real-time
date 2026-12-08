@@ -47,7 +47,7 @@ body.light{background:var(--bg-light);color:#1e293b;}
   backdrop-filter:blur(8px);
 }
 body.light .hdr{background:rgba(255,255,255,.96);border-bottom-color:rgba(0,0,0,.06);}
-.logo-row{display:flex;align-items:center;gap:8px;min-width:0;}
+.logo-row{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer;}
 .logo{width:40px;height:40px;border-radius:18%;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.3);flex-shrink:0;}
 @media(min-width:400px){.logo{width:46px;height:46px;}}
 .logo-t h1{
@@ -65,11 +65,18 @@ body.light .hdr{background:rgba(255,255,255,.96);border-bottom-color:rgba(0,0,0,
   display:flex;align-items:center;justify-content:center;
 }
 body.light .hb{background:rgba(0,0,0,.06);color:#b45309;}
+.prof-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 8px;border-radius:10px;font-size:.66rem;font-weight:700;
+  background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.35);
+  cursor:pointer;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+body.light .prof-pill{background:rgba(2,132,199,.1);color:#0369a1;border-color:rgba(2,132,199,.3);}
 .live{
   display:inline-flex;align-items:center;gap:6px;
-  padding:6px 12px;border-radius:12px;font-size:.72rem;font-weight:700;
+  padding:6px 10px;border-radius:12px;font-size:.7rem;font-weight:700;
   background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.35);
-  white-space:nowrap;max-width:min(52vw,220px);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;max-width:min(44vw,190px);overflow:hidden;text-overflow:ellipsis;
   line-height:1.25;
 }
 .live.ok{background:rgba(16,185,129,.16);color:#34d399;border-color:rgba(16,185,129,.4);}
@@ -78,25 +85,25 @@ body.light .hb{background:rgba(0,0,0,.06);color:#b45309;}
 .live:not(.ok) .ldot{animation:ping 1s infinite;}
 @keyframes ping{50%{opacity:.3}}
 .live-panel{
-  margin:2px 0 4px;padding:5px 8px;border-radius:8px;
+  margin:2px 0 4px;padding:6px 8px;border-radius:8px;
   background:rgba(15,23,42,.45);border:1px solid rgba(251,191,36,.12);
+  border-left:3px solid var(--gc,#fbbf24) !important;
   font-size:.58rem;line-height:1.35;color:#94a3b8;
 }
 body.light .live-panel{background:rgba(241,245,249,.95);border-color:rgba(0,0,0,.08);color:#334155;}
 .live-panel b{color:#fbbf24;}
 body.light .live-panel b{color:#b45309;}
-.live-panel .lp-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;}
+.live-panel .lp-row{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:.68rem;}
 .live-panel .lp-ok{color:#34d399;font-weight:700;}
 .live-panel .lp-err{color:#f87171;font-weight:700;}
 .live-panel .lp-warn{color:#fbbf24;font-weight:700;}
-.g.mini{font-size:.62rem;padding:3px 8px;margin:2px;}
+button.g.mini{font-size:.64rem;padding:4px 9px;margin:2px;}
 
-/* Main */
+/* Main — no page scroll */
 .main{
   flex:1;min-height:0;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;
-  padding:4px 6px 6px;
-  width:100%;
+  padding:4px 6px 6px;width:100%;
 }
 .card{
   width:100%;max-width:520px;flex:1;min-height:0;
@@ -105,56 +112,39 @@ body.light .live-panel b{color:#b45309;}
   box-shadow:0 10px 28px rgba(0,0,0,.28);
   padding:6px 8px 8px;overflow:hidden;
 }
-.tf-zone.grow{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+.tf-zone.grow{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 .train-foot{
   flex-shrink:0;padding:6px 0 2px;margin-top:auto;
   position:sticky;bottom:0;
   background:linear-gradient(180deg,transparent,var(--card-d) 28%);
 }
+body.light .train-foot{background:linear-gradient(180deg,transparent,var(--card-l) 28%);}
 .train-foot .primary{width:100%;max-width:100%;font-size:.78rem;padding:10px 12px;}
 
-.game-select-wrap{
-  display:flex;justify-content:center;margin:4px 0 2px;
-}
-.game-select-wrap select.s{
-  width:auto;min-width:160px;max-width:90%;
-  text-align:center;text-align-last:center;
-  font-weight:700;font-size:.78rem;
-  padding:6px 28px 6px 14px;
-  border:1.5px solid rgba(251,191,36,.45);
-  border-radius:12px;
-  background:rgba(15,23,42,.85);color:#f1f5f9;
-}
-body.light .game-select-wrap select.s{
-  background:#fff;color:#1e293b;border-color:rgba(180,83,9,.35);
-}
-.algo-row{
-  display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0;flex-wrap:wrap;
-}
 .qty-row{
   display:flex;align-items:center;justify-content:center;gap:8px;
-  margin:2px 0 4px;flex-wrap:wrap;
+  margin:2px 0 3px;flex-wrap:wrap;
 }
-.qty-row label{font-size:.6rem;opacity:.85;font-weight:600;}
+.qty-row label{font-size:.62rem;opacity:.85;font-weight:600;}
 .qty-row .qty-ctrl{
   display:inline-flex;align-items:center;gap:0;
-  border-radius:8px;overflow:hidden;
+  border-radius:10px;overflow:hidden;
   border:1px solid rgba(251,191,36,.3);
 }
 .qty-row .qty-ctrl button{
-  width:28px;height:26px;border:none;cursor:pointer;
-  background:rgba(251,191,36,.15);color:#fbbf24;font-size:.9rem;font-weight:700;
+  width:32px;height:28px;border:none;cursor:pointer;
+  background:rgba(251,191,36,.15);color:#fbbf24;font-size:1rem;font-weight:700;
 }
 body.light .qty-row .qty-ctrl button{background:rgba(0,0,0,.06);color:#b45309;}
 .qty-row .qty-ctrl span{
-  min-width:30px;text-align:center;font-weight:800;font-size:.8rem;
-  background:rgba(0,0,0,.2);line-height:26px;
+  min-width:34px;text-align:center;font-weight:800;font-size:.84rem;
+  background:rgba(0,0,0,.2);line-height:28px;
 }
 body.light .qty-row .qty-ctrl span{background:rgba(0,0,0,.04);}
 
 @media(min-width:768px){
   .main{padding:10px 16px 12px;}
-  .card{max-width:720px;padding:10px 14px 12px;border-radius:16px;overflow:hidden;}
+  .card{max-width:720px;padding:10px 14px 12px;border-radius:16px;}
   .logo{width:52px;height:52px;}
   .logo-t h1{font-size:1.1rem;}
   .ball{width:40px;height:40px;font-size:.88rem;}
@@ -165,22 +155,20 @@ body.light .card{background:var(--card-l);box-shadow:0 10px 28px rgba(0,0,0,.1);
 
 .badge{
   display:inline-block;align-self:center;
-  padding:3px 12px;background:gold;color:#111;
-  font-weight:700;border-radius:50px;font-size:.68rem;margin-bottom:2px;
+  padding:2px 12px;background:gold;color:#111;
+  font-weight:700;border-radius:50px;font-size:.64rem;margin-bottom:2px;
 }
 .title{
   font-family:'Playfair Display',serif;text-align:center;
-  font-size:1.05rem;margin:0 0 4px;
+  font-size:1rem;margin:0 0 3px;
 }
 body.light .title{color:#1e293b;}
 
 .sec{flex-shrink:0;}
 .sec-h{
-  font-size:.72rem;font-weight:700;margin:3px 0 2px;
+  font-size:.7rem;font-weight:700;margin:3px 0 2px;
   display:flex;align-items:center;justify-content:center;gap:4px;
 }
-hr.d{border:none;border-top:1px solid rgba(255,255,255,.08);margin:4px 0;}
-body.light hr.d{border-top-color:rgba(0,0,0,.07);}
 
 button.g{
   margin:2px;padding:6px 10px;border:none;border-radius:50px;
@@ -192,83 +180,442 @@ button.g:disabled{opacity:.45;cursor:not-allowed;}
 button.g.primary{padding:8px 14px;font-size:.78rem;font-weight:700;}
 
 select.s{
-  padding:4px 6px;margin:1px;border-radius:8px;font-size:.72rem;font-family:inherit;
+  padding:4px 6px;margin:1px;border-radius:8px;font-size:.75rem;font-family:inherit;
   border:1px solid rgba(255,255,255,.12);background:#0f172a;color:#f1f5f9;
 }
 body.light select.s{background:#f1f5f9;color:#1e293b;border-color:#cbd5e1;}
 
+/* Result balls */
 #resultArea{
-  min-height:36px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  min-height:38px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
   gap:3px;padding:2px 0;
 }
 .ball{
   display:inline-flex;align-items:center;justify-content:center;
-  width:32px;height:32px;border-radius:50%;
-  font-weight:800;font-size:.75rem;color:#fff;
+  width:34px;height:34px;border-radius:50%;
+  font-weight:800;font-size:.78rem;color:#fff;
   box-shadow:inset -1.5px -1.5px 3px rgba(0,0,0,.4),0 1.5px 4px rgba(0,0,0,.3);
   animation:pop .3s ease;flex-shrink:0;
 }
-@media(min-width:400px){.ball{width:36px;height:36px;font-size:.82rem;}}
-@media(min-width:768px){.ball{width:40px;height:40px;font-size:.9rem;}}
+@media(min-width:400px){.ball{width:38px;height:38px;font-size:.85rem;}}
+@media(min-width:768px){.ball{width:42px;height:42px;font-size:.92rem;}}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.b-mega{background:radial-gradient(circle at 32% 28%,#ff6b6b,#e11d48,#9f1239);}
-.b-power{background:radial-gradient(circle at 32% 28%,#fde68a,#d97706,#92400e);}
+
+/* Vietlott official colors */
+.b-mega{background:radial-gradient(circle at 32% 28%,#ff6b6b,#ef3b3b,#991b1b);}
+.b-power{background:radial-gradient(circle at 32% 28%,#fde68a,#c9a13b,#78550c);}
 .b-power-sp{background:radial-gradient(circle at 32% 28%,#ff6b6b,#e11d48,#9f1239);border:2px solid #fbbf24;}
-.b-lotto{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a,#14532d);}
+.b-lotto{background:radial-gradient(circle at 32% 28%,#4ade80,#2e9e4f,#14532d);}
 .b-lotto-sp{background:radial-gradient(circle at 32% 28%,#fb923c,#ea580c,#9a3412);}
-.b-max3d{background:radial-gradient(circle at 32% 28%,#e879f9,#c026d3,#701a75);}
+.b-bingo18{background:radial-gradient(circle at 32% 28%,#fdba74,#f97316,#9a3412);}
+.b-max3d{background:radial-gradient(circle at 32% 28%,#f472b6,#d63ca6,#831843);}
+.b-max3dplus{background:radial-gradient(circle at 32% 28%,#f9a8d4,#db2777,#831843);}
+.b-max3dpro{background:radial-gradient(circle at 32% 28%,#c084fc,#a5288c,#4c1d95);}
 .b-keno{background:radial-gradient(circle at 32% 28%,#60a5fa,#2563eb,#1e3a8a);}
 .b-bingo{background:radial-gradient(circle at 32% 28%,#a78bfa,#7c3aed,#4c1d95);}
-.div3d{display:inline-block;width:2px;height:20px;background:#64748b;margin:0 3px;align-self:center;border-radius:1px;}
+.dice-chip{
+  display:inline-flex;align-items:center;padding:3px 8px;margin-left:4px;
+  border-radius:999px;font-size:.62rem;font-weight:700;
+  background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);
+}
+body.light .dice-chip{background:rgba(249,115,22,.14);color:#9a3412;}
+.div3d{display:inline-block;width:2px;height:22px;background:#64748b;margin:0 3px;align-self:center;border-radius:1px;}
 
-.scan{font-weight:700;color:#ff9900;font-size:.75rem;animation:blink .5s infinite alternate;padding:4px;}
-@keyframes blink{from{opacity:.4}to{opacity:1}}
-
-.meter{margin-top:2px;padding:5px 8px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);}
+/* Meter compact */
+.meter{margin-top:4px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);}
 body.light .meter{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.06);}
-.meter-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
-.meter-l{font-size:.58rem;font-weight:700;text-transform:uppercase;opacity:.85;}
-.meter-b{font-size:.52rem;font-weight:800;padding:2px 6px;border-radius:50px;background:rgba(148,163,184,.2);color:#94a3b8;}
-.mbar-bg{height:5px;border-radius:50px;background:rgba(255,255,255,.08);overflow:hidden;}
+.meter-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+.meter-l{font-size:.6rem;font-weight:700;text-transform:uppercase;opacity:.85;}
+.meter-b{font-size:.55rem;font-weight:800;padding:2px 6px;border-radius:50px;background:rgba(148,163,184,.2);color:#94a3b8;}
+.mbar-bg{height:6px;border-radius:50px;background:rgba(255,255,255,.08);overflow:hidden;}
 .mbar{height:100%;width:0%;border-radius:50px;background:linear-gradient(90deg,#3b82f6,#fbbf24,#ef4444);transition:width .8s cubic-bezier(.22,1,.36,1);}
-.meter-bot{display:flex;justify-content:space-between;margin-top:2px;font-size:.58rem;opacity:.8;}
+.meter-bot{display:flex;justify-content:space-between;margin-top:3px;font-size:.6rem;opacity:.8;}
 
+/* TF zone */
 .tf-zone{text-align:center;}
-.hint{font-size:.58rem;opacity:.65;margin:2px 0;}
-.pbg{height:3px;border-radius:50px;background:rgba(255,255,255,.1);margin:2px 0;overflow:hidden;}
+.hint{font-size:.58rem;opacity:.7;margin:1px 0;}
+.pbg{height:4px;border-radius:50px;background:rgba(255,255,255,.1);margin:3px 0;overflow:hidden;}
 .pfill{height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#fbbf24,#34d399);transition:width .12s;}
 .log{
-  padding:4px 6px;border-radius:8px;background:rgba(0,0,0,.35);
-  font-family:ui-monospace,Menlo,monospace;font-size:.55rem;text-align:left;
-  min-height:44px;max-height:75px;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  line-height:1.35;margin:2px 0;color:#cbd5e1;
+  padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.35);
+  font-family:ui-monospace,Menlo,monospace;font-size:.58rem;text-align:left;
+  min-height:52px;max-height:88px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  line-height:1.4;margin:3px 0;color:#cbd5e1;
   border:1px solid rgba(251,191,36,.15);flex-shrink:1;
 }
 body.light .log{background:rgba(0,0,0,.04);color:#475569;border-color:rgba(0,0,0,.08);}
 .log b{color:#34d399;}
-.sets{flex:1;min-height:0;overflow-y:auto;margin:3px 0;max-height:24vh;}
+.sets{flex:none;margin:4px 0;}
+.sel-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px;}
+.sel-row select.s{width:auto;min-width:0;flex:1 1 40%;max-width:48%;text-align:center;text-align-last:center;font-weight:700;font-size:.74rem;padding:7px 22px 7px 8px;border:1.5px solid rgba(251,191,36,.45);border-radius:12px;background:rgba(15,23,42,.85);color:#f1f5f9;}
+.sel-row select#gameTypeTf{border-color:var(--gc,#fbbf24) !important;}
+body.light .sel-row select.s{background:#fff;color:#1e293b;border-color:rgba(180,83,9,.35);}
+.sel-row .auto-badge{margin:0;font-size:9px;}
+.sel-row .sel-wrap{display:flex;align-items:center;gap:4px;flex:1 1 40%;max-width:48%;min-width:0}
+.sel-row .sel-wrap select.s{flex:1 1 auto;max-width:none;min-width:0}
+.def-star{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gc,#fbbf24);background:rgba(15,23,42,.85);color:var(--gc,#fbbf24);font-size:1rem;line-height:1;cursor:pointer;padding:0}
+.def-star.on{background:var(--gc,#fbbf24);color:#111}
+.tf-zone.grow .log{flex:none;height:calc(6.5em + 12px);min-height:0;max-height:none;}
+body.has-sets .tf-zone.grow .log{flex:1 1 auto;height:auto;min-height:calc(6em + 12px);}
+#predictionsList.dense .ball{width:32px;height:32px;font-size:.8rem;}
+#lpJackpot{font-size:.66rem;line-height:1.35;}
+body.has-sets #resultArea,body.has-sets #scanArea,body.has-sets #resultGameLabel{display:none;}
+body.has-sets .log{font-size:.62rem;}
+.sets.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.set-ai{margin-left:auto;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(52,211,153,.14);color:#34d399;white-space:nowrap;}
+.odds-line{font-size:.56rem;opacity:.78;text-align:center;margin:2px 0 4px;line-height:1.35;}
 .set-row{
-  display:flex;align-items:center;gap:4px;padding:3px 6px;margin-bottom:2px;
+  display:flex;align-items:center;gap:4px;padding:4px 6px;margin-bottom:3px;
   border-radius:8px;background:rgba(0,0,0,.18);flex-wrap:wrap;
 }
 body.light .set-row{background:rgba(0,0,0,.04);}
-.set-tag{font-size:.52rem;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(251,191,36,.15);color:#fbbf24;}
-.game-label{font-size:.55rem;opacity:.7;margin-bottom:1px;text-align:center;}
+.set-tag{font-size:.55rem;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(251,191,36,.15);color:#fbbf24;}
+.game-label{font-size:.58rem;opacity:.7;margin-bottom:2px;text-align:center;}
+.auto-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(251,191,36,.18);color:#fbbf24;font-size:10px;font-weight:700;letter-spacing:0}
+
+/* Modal hồ sơ người dùng */
+#vl-prof-modal{position:fixed;inset:0;z-index:2147481000;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.82);padding:16px;}
+#vl-prof-modal.on{display:flex;}
+.vlp-box{width:100%;max-width:360px;background:#0f172a;border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:16px;color:#f1f5f9;box-shadow:0 12px 36px rgba(0,0,0,.55);}
+.vlp-box h3{margin:0 0 6px;font-size:.95rem;color:#38bdf8;}
+.vlp-box p{margin:0 0 10px;font-size:.7rem;opacity:.78;line-height:1.4;}
+.vlp-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;margin:5px 0;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.2);font-size:.76rem;}
+.vlp-item.act{border-color:#38bdf8;background:rgba(56,189,248,.14);}
+.vlp-add{display:flex;gap:6px;margin-top:10px;}
+.vlp-add input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#0b1220;color:#f1f5f9;font-size:14px;}
+.vlp-btn{padding:7px 11px;border-radius:9px;border:none;font-weight:700;font-size:.72rem;cursor:pointer;background:#38bdf8;color:#0f172a;}
+.vlp-btn.sec{background:rgba(148,163,184,.2);color:#e2e8f0;}
+.vlp-btn.red{background:rgba(239,68,68,.25);color:#fca5a5;}
 </style>
 </head>
 <body>
+<script id="vl-admin-gate">
+/* ===== ADMIN GATE + QUẢN TRỊ CẤU HÌNH WORKER / GITHUB TOKEN ===== */
+(function(){
+"use strict";
+var BASE="https://gemini.nguy3nph.workers.dev/";
+var _of=window.fetch.bind(window);
+var H=document.documentElement;
+var AUTH={on:false,token:null,exp:0,gate:null,adm:null,appSecret:""};
+window.__VL_AUTH=AUTH;
+function $(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(k==="class")e.className=a[k];else if(k==="text")e.textContent=a[k];else e.setAttribute(k,a[k])}(c||[]).forEach(function(x){e.appendChild(typeof x==="string"?document.createTextNode(x):x)});return e}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function kdf(pw){var enc=new TextEncoder();return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode("VL-Gemini-AI|admin|v1"),iterations:150000},k,256)}).then(hex)}
+function devId(){var i=localStorage.getItem("vl_dev_id");if(!i||!/^[A-Za-z0-9-]{16,64}$/.test(i)){i=(crypto.randomUUID?crypto.randomUUID():hex(crypto.getRandomValues(new Uint8Array(16))));localStorage.setItem("vl_dev_id",i)}return i}
+function guessName(){var u=navigator.userAgent,os=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/Mac OS X/.test(u)?"Mac":/Linux/.test(u)?"Linux":"Thiết bị",br=/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Chrome\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":/Firefox\//.test(u)?"Firefox":"Trình duyệt";return os+" · "+br}
+function devName(){return localStorage.getItem("vl_dev_name")||guessName()}
+function loadTok(){try{var s=JSON.parse(localStorage.getItem("vl_tok")||sessionStorage.getItem("vl_tok")||"null");if(s&&s.t&&s.exp>Date.now())return s}catch(e){}return null}
+function saveTok(t,exp,remember){clearTok();try{(remember?localStorage:sessionStorage).setItem("vl_tok",JSON.stringify({t:t,exp:exp,r:!!remember}))}catch(e){}AUTH.token=t;AUTH.exp=exp}
+function clearTok(){try{localStorage.removeItem("vl_tok");sessionStorage.removeItem("vl_tok")}catch(e){}AUTH.token=null;AUTH.exp=0}
+function api(a,body,tok){var h={"Content-Type":"application/json"};if(tok||AUTH.token)h["X-Session"]=tok||AUTH.token;if(AUTH.adm&&AUTH.adm.exp>Date.now())h["X-Admin"]=AUTH.adm.t;return _of(BASE+"?action="+a+"&t="+Date.now(),{method:body?"POST":"GET",headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"}).then(function(r){return r.json().catch(function(){return{ok:false,error:"Phản hồi không hợp lệ"}}).then(function(j){j._s=r.status;return j})})}
+
+var css=document.createElement("style");css.textContent=
+"html.vla-pending body>*:not(#vla-root){visibility:hidden!important}"+
+"#vla-root{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 0,#1b2a4a,#0b1220 70%);font-family:Poppins,system-ui,sans-serif;color:#e5e7eb;overflow:auto;padding:16px;box-sizing:border-box}"+
+"#vla-root.on{display:flex}#vla-adm{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.82);padding:16px;box-sizing:border-box;font-family:Poppins,system-ui,sans-serif;color:#e5e7eb}#vla-adm.on{display:flex}"+
+".vla-card{width:100%;max-width:360px;background:rgba(15,23,42,.92);border:1px solid rgba(251,191,36,.35);border-radius:18px;padding:22px 18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}"+
+".vla-card h2{margin:0 0 4px;font-size:1.05rem;color:#fbbf24;text-align:center}.vla-card p{margin:0 0 14px;font-size:.72rem;opacity:.75;text-align:center;line-height:1.4}"+
+".vla-card input[type=password],.vla-card input[type=text]{width:100%;box-sizing:border-box;margin:5px 0;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(251,191,36,.4);background:#0b1220;color:#f1f5f9;font-size:16px}"+
+".vla-card label.vla-ck{display:flex;gap:8px;align-items:center;font-size:.74rem;margin:8px 2px;opacity:.9}"+
+".vla-btn{width:100%;padding:11px;border:0;border-radius:12px;font-weight:700;font-size:.84rem;color:#111;background:linear-gradient(90deg,#fbbf24,#f59e0b);cursor:pointer;margin-top:6px}"+
+".vla-btn.sec{background:rgba(148,163,184,.18);color:#e5e7eb;font-weight:600}.vla-btn.red{background:linear-gradient(90deg,#f87171,#ef4444);color:#fff}.vla-btn:disabled{opacity:.5}"+
+".vla-err{min-height:1.1em;font-size:.74rem;color:#f87171;text-align:center;margin-top:6px}.vla-ok{color:#34d399}"+
+"#vla-panel{position:fixed;inset:0;z-index:2147482000;background:#0b1220;color:#e5e7eb;display:none;flex-direction:column;font-family:Poppins,system-ui,sans-serif}#vla-panel.on{display:flex}"+
+".vla-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.2)}.vla-top b{flex:1;color:#fbbf24;font-size:.95rem}.vla-x{background:none;border:0;color:#e5e7eb;font-size:1.4rem;cursor:pointer}"+
+".vla-tabs{display:flex;gap:5px;padding:8px 12px}.vla-tabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:transparent;color:#cbd5e1;font-weight:600;font-size:.74rem}.vla-tabs button.on{background:#fbbf24;color:#111;border-color:#fbbf24}"+
+".vla-body{flex:1;overflow:auto;padding:4px 12px 20px}.vla-dev{border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:10px 12px;margin:8px 0;background:rgba(30,41,59,.55);font-size:.74rem;line-height:1.5}"+
+".vla-dev.bl{border-color:#ef4444;background:rgba(127,29,29,.25)}.vla-dev h4{margin:0 0 3px;font-size:.84rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vla-badge{font-size:.62rem;padding:2px 7px;border-radius:99px;background:#334155}.vla-badge.g{background:#065f46}.vla-badge.r{background:#991b1b}.vla-badge.y{background:#92400e}"+
+".vla-dev .m{opacity:.8;word-break:break-all}.vla-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.vla-row .vla-btn{margin:0;padding:8px;font-size:.74rem;flex:1 1 40%}.vla-warn{border:1px solid #f59e0b;background:rgba(146,64,14,.3);border-radius:12px;padding:9px 11px;margin:8px 0;font-size:.76rem;line-height:1.45}"+
+".vla-lg{font-size:.72rem;border-bottom:1px solid rgba(148,163,184,.15);padding:7px 2px;line-height:1.45}.vla-lg b{color:#fbbf24}"+
+".vla-sec{border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:12px;margin:10px 0}.vla-sec h4{margin:0 0 8px;font-size:.84rem;color:#fbbf24}.vla-sec label{display:block;font-size:.68rem;color:#94a3b8;margin-top:6px}.vla-sec input{width:100%;box-sizing:border-box;margin:3px 0 6px;padding:9px 10px;border-radius:10px;border:1.5px solid rgba(148,163,184,.35);background:#0b1220;color:#f1f5f9;font-size:15px}";
+document.head.appendChild(css);H.classList.add("vla-pending");
+
+var root=$("div",{id:"vla-root"});
+function mount(){if(!root.parentNode)document.body.appendChild(root)}
+function show(card){mount();root.innerHTML="";root.appendChild(card);root.classList.add("on");H.classList.remove("vla-pending")}
+function hide(){root.classList.remove("on");H.classList.remove("vla-pending")}
+function ready(){mount()}
+if(document.body)ready();else document.addEventListener("DOMContentLoaded",ready);
+
+var gateRes,gateP=new Promise(function(r){gateRes=r});
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf(BASE)!==0||/[?&]action=auth-(status|setup|login)\b/.test(url))return _of(input,init);
+  return gateP.then(function(){
+    init=init||{};
+    var hd=new Headers(init.headers||(typeof input!=="string"&&input.headers)||{});
+    if(AUTH.on&&AUTH.token)hd.set("X-Session",AUTH.token);
+    if(AUTH.appSecret)hd.set("X-App-Secret",AUTH.appSecret);
+    init.headers=hd;
+    return _of(input,init);
+  }).then(function(r){if(AUTH.on&&(r.status===401||r.status===403)){r.clone().json().then(function(j){if(j&&j.code==="auth"){clearTok();AUTH.gate()}else if(j&&j.code==="blocked"){clearTok();show(loginCard("Thiết bị này đã bị chặn"))}else if(j&&j.code==="pending"){show(pendingCard(j.device))}}).catch(function(){})}return r});
+};
+
+function msg(el,t,ok){el.textContent=t||"";el.className="vla-err"+(ok?" vla-ok":"")}
+function loginCard(note){
+  var err=$("div",{class:"vla-err"}),pw=$("input",{type:"password",name:"password",autocomplete:"current-password",placeholder:"Mật khẩu",autofocus:"autofocus"}),
+  user=$("input",{type:"text",name:"username",autocomplete:"username",value:"admin",style:"display:none"}),
+  nm=$("input",{type:"text",placeholder:"Tên thiết bị",value:devName(),maxlength:"40",autocomplete:"off"}),
+  rm=$("input",{type:"checkbox",id:"vla-rm"}),btn=$("button",{type:"submit",class:"vla-btn",text:"Mở app"});
+  rm.checked=true;
+  var f=$("form",{},[user,pw,nm,$("label",{class:"vla-ck"},[rm,"Ghi nhớ thiết bị này (30 ngày)"]),btn,err]);
+  f.addEventListener("submit",function(e){e.preventDefault();if(!pw.value)return;btn.disabled=true;msg(err,"Đang kiểm tra…",true);
+    localStorage.setItem("vl_dev_name",nm.value.trim()||guessName());
+    kdf(pw.value).then(function(k){return api("auth-login",{pw:k,deviceId:devId(),deviceName:nm.value.trim()||guessName(),remember:rm.checked})}).then(function(j){
+      if(j.ok){saveTok(j.token,j.exp,rm.checked);location.reload()}
+      else if(j.code==="pending"){show(pendingCard(j.device))}
+      else{btn.disabled=false;msg(err,j.error||("Lỗi "+j._s))}
+    }).catch(function(){btn.disabled=false;msg(err,"Không kết nối được máy chủ")});});
+  return $("div",{class:"vla-card"},[$("h2",{text:"🔐 Vietlott Gemini AI"}),$("p",{text:note||"Nhập mật khẩu để mở app"}),f]);
+}
+function setupCard(){
+  var err=$("div",{class:"vla-err"}),key=$("input",{type:"password",placeholder:"Khóa thiết lập (ADMIN_SETUP_KEY)",autocomplete:"off"}),
+  p1=$("input",{type:"password",placeholder:"Mật khẩu mới (≥ 8 ký tự)",autocomplete:"new-password"}),p2=$("input",{type:"password",placeholder:"Nhập lại mật khẩu",autocomplete:"new-password"}),
+  btn=$("button",{type:"submit",class:"vla-btn",text:"Đặt mật khẩu admin"});
+  var f=$("form",{},[key,p1,p2,btn,err]);
+  f.addEventListener("submit",function(e){e.preventDefault();
+    if(p1.value.length<8)return msg(err,"Mật khẩu tối thiểu 8 ký tự");if(p1.value!==p2.value)return msg(err,"Hai mật khẩu không khớp");
+    btn.disabled=true;msg(err,"Đang thiết lập…",true);
+    kdf(p1.value).then(function(k){return api("auth-setup",{setupKey:key.value,pw:k})}).then(function(j){
+      if(j.ok){msg(err,"Xong! Đang tải lại…",true);setTimeout(function(){location.reload()},600)}else{btn.disabled=false;msg(err,j.error||("Lỗi "+j._s))}
+    }).catch(function(){btn.disabled=false;msg(err,"Không kết nối được máy chủ")});});
+  return $("div",{class:"vla-card"},[$("h2",{text:"🔐 Thiết lập mật khẩu admin"}),$("p",{text:"Lần đầu: nhập khóa ADMIN_SETUP_KEY đã tạo trên Cloudflare Worker và đặt mật khẩu mở app."}),f]);
+}
+function pendingCard(short){var b=$("button",{class:"vla-btn",text:"Kiểm tra lại"});b.onclick=function(){location.reload()};return $("div",{class:"vla-card"},[$("h2",{text:"⏳ Thiết bị chưa được cấp quyền"}),$("p",{text:"Mật khẩu đúng, nhưng thiết bị này chưa nằm trong danh sách được phép dùng app. Hãy gửi mã thiết bị bên dưới cho Admin để được duyệt."}),$("div",{class:"vla-err vla-ok",style:"font-size:1.1rem;letter-spacing:2px;margin:8px 0",text:short||""}),b])}
+function retryCard(){var b=$("button",{class:"vla-btn",text:"Thử lại"});b.onclick=function(){location.reload()};return $("div",{class:"vla-card"},[$("h2",{text:"Không kết nối được máy chủ"}),$("p",{text:"Kiểm tra mạng rồi thử lại."}),b])}
+AUTH.gate=function(){show(loginCard("Phiên đã hết hạn hoặc bị thu hồi. Đăng nhập lại."))};
+
+(function boot(){
+  var ctl=("AbortController"in window)?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort()},9000);
+  _of(BASE+"?action=auth-status&t="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(st){
+    clearTimeout(to);
+    if(!st.configured){
+      if(st.setupAvailable){show(setupCard());return}
+      hide();gateRes();return;
+    }
+    AUTH.on=true;var t=loadTok();
+    if(!t){show(loginCard());return}
+    AUTH.token=t.t;AUTH.exp=t.exp;
+    return api("auth-me",null,t.t).then(function(j){
+      if(j.ok){if(j.appSecret)AUTH.appSecret=j.appSecret;hide();gateRes();initAdmin()}
+      else if(j._s===403&&j.code==="pending"){show(pendingCard(j.device))}
+      else if(j._s===401||j._s===403){clearTok();show(loginCard(j._s===403?"Thiết bị này đã bị chặn":"Phiên đã hết hạn. Đăng nhập lại."))}
+      else{hide();gateRes();initAdmin()}
+    });
+  }).catch(function(){
+    clearTimeout(to);var t=loadTok();
+    if(t&&t.r){AUTH.on=true;AUTH.token=t.t;AUTH.exp=t.exp;hide();gateRes();initAdmin()}
+    else show(retryCard());
+  });
+})();
+
+/* --- Bảng Admin (4 tab: Thiết bị | Cấu hình Worker & GitHub | Nhật ký | Bảo mật) --- */
+var panel=null,tabBody=null,tabs=null,curTab="dev";
+function fmt(ts){return ts?new Date(ts).toLocaleString("vi-VN"):"—"}
+function ago(ts){if(!ts)return"—";var s=Math.max(0,(Date.now()-ts)/1000);if(s<90)return"vừa xong";if(s<3600)return Math.round(s/60)+" phút trước";if(s<86400)return Math.round(s/3600)+" giờ trước";return Math.round(s/86400)+" ngày trước"}
+function geo(d){return[d.city,d.country].filter(Boolean).join(", ")||"—"}
+var admTimer=null,admBox=null;
+function closePanel(){if(panel)panel.classList.remove("on");AUTH.adm=null;clearTimeout(admTimer);if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)}
+function askAdmin(onOk,note){
+  if(!admBox){admBox=$("div",{id:"vla-adm"});document.body.appendChild(admBox)}
+  var err=$("div",{class:"vla-err"}),key=$("input",{type:"password",placeholder:"Khóa Admin (ADMIN_SETUP_KEY)",autocomplete:"off",autocapitalize:"off"}),
+  ok=$("button",{type:"submit",class:"vla-btn",text:"Xác nhận"}),no=$("button",{type:"button",class:"vla-btn sec",text:"Hủy"});
+  var f=$("form",{},[key,ok,no,err]);
+  no.onclick=function(){admBox.classList.remove("on");if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)};
+  f.addEventListener("submit",function(e){e.preventDefault();if(!key.value)return;ok.disabled=true;msg(err,"Đang kiểm tra…",true);
+    api("admin-auth",{key:key.value}).then(function(j){
+      if(j.ok){AUTH.adm={t:j.adminToken,exp:j.exp};clearTimeout(admTimer);admTimer=setTimeout(closePanel,Math.max(1000,j.exp-Date.now()));key.value="";admBox.classList.remove("on");onOk()}
+      else{ok.disabled=false;key.value="";msg(err,j.error||("Lỗi "+j._s))}
+    }).catch(function(){ok.disabled=false;msg(err,"Không kết nối được máy chủ")})});
+  admBox.innerHTML="";admBox.appendChild($("div",{class:"vla-card"},[$("h2",{text:"🛡️ Khóa Admin"}),$("p",{text:note||"Chỉ chủ sở hữu app. Nhập khóa Admin để mở bảng quản trị (hiệu lực 15 phút)."}),f]));
+  admBox.classList.add("on");setTimeout(function(){key.focus()},50);
+}
+function openPanel(){
+  if(!AUTH.on||!AUTH.token)return;
+  if(!(AUTH.adm&&AUTH.adm.exp>Date.now()))return askAdmin(showPanel);
+  showPanel();
+}
+function needAdmin(j){if(j&&j.code==="admin"){AUTH.adm=null;if(panel)panel.classList.remove("on");askAdmin(showPanel,"Quyền Admin đã hết hạn. Nhập lại khóa Admin.");return true}return false}
+function showPanel(){
+  if(!panel){
+    var x=$("button",{class:"vla-x",text:"✕","aria-label":"Đóng"});x.onclick=closePanel;
+    tabs=$("div",{class:"vla-tabs"});
+    [["dev","Thiết bị"],["cfg","Cấu hình"],["log","Nhật ký"],["sec","Bảo mật"]].forEach(function(t){
+      var b=$("button",{text:t[1]});b.onclick=function(){curTab=t[0];render()};b.dataset.t=t[0];tabs.appendChild(b);
+    });
+    tabBody=$("div",{class:"vla-body"});panel=$("div",{id:"vla-panel"},[$("div",{class:"vla-top"},[$("b",{text:"🛡️ Admin · Gemini AI Worker"}),x]),tabs,tabBody]);document.body.appendChild(panel);
+  }
+  panel.classList.add("on");render();
+}
+function render(){
+  Array.prototype.forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.t===curTab)});
+  tabBody.innerHTML="";tabBody.appendChild($("div",{class:"vla-lg",text:"Đang tải…"}));
+  if(curTab==="dev")return viewDevices();
+  if(curTab==="cfg")return viewConfig();
+  if(curTab==="log")return viewLog();
+  viewSec();
+}
+function act(a,body,ask,done){if(ask&&!confirm(ask))return;api(a,body).then(function(r){if(needAdmin(r))return;if(!r.ok)alert(r.error||"Lỗi");(done||render)(r)})}
+
+function viewConfig(){
+  api("admin-config-get").then(function(j){
+    if(needAdmin(j))return;tabBody.innerHTML="";if(!j.ok)return tabBody.appendChild($("div",{class:"vla-err",text:j.error||"Lỗi"}));
+    var c=j.config||{};
+    var owner=$("input",{type:"text",value:c.githubOwner||"",placeholder:"nguyenchemical"});
+    var repo=$("input",{type:"text",value:c.githubRepo||"",placeholder:"VL-Gemini-AI-Real-time"});
+    var branch=$("input",{type:"text",value:c.githubBranch||"main",placeholder:"main"});
+    var ghTok=$("input",{type:"password",value:"",placeholder:c.hasGithubToken?("Đã cấu hình ("+c.githubTokenSource+") — nhập mới để đổi"):"ghp_... (Personal Access Token)"});
+    var tgTok=$("input",{type:"password",value:"",placeholder:c.hasTelegramToken?("Đã cấu hình ("+c.telegramTokenSource+") — nhập mới để đổi"):"123456:ABC-DEF..."});
+    var tgChat=$("input",{type:"text",value:c.telegramChatId||"",placeholder:"840454792,8934020135"});
+    var appSec=$("input",{type:"password",value:"",placeholder:c.hasAppSecret?("Đã cấu hình ("+c.appSecretSource+") — nhập mới để đổi"):"Để trống nếu không dùng APP_SHARED_SECRET"});
+    var err=$("div",{class:"vla-err"});
+
+    var bSave=$("button",{class:"vla-btn",text:"💾 Lưu cấu hình lên Worker KV"});
+    bSave.onclick=function(){
+      bSave.disabled=true;msg(err,"Đang lưu…",true);
+      var payload={githubOwner:owner.value.trim(),githubRepo:repo.value.trim(),githubBranch:branch.value.trim()||"main",telegramChatId:tgChat.value.trim()};
+      if(ghTok.value.trim())payload.githubToken=ghTok.value.trim();
+      if(tgTok.value.trim())payload.telegramToken=tgTok.value.trim();
+      if(appSec.value.trim())payload.appSecret=appSec.value.trim();
+      api("admin-config-set",payload).then(function(r){
+        bSave.disabled=false;if(needAdmin(r))return;
+        if(r.ok){
+          if(appSec.value.trim())AUTH.appSecret=appSec.value.trim();
+          ghTok.value=tgTok.value=appSec.value="";
+          msg(err,"Đã lưu cấu hình! Worker áp dụng ngay lập tức.",true);
+        }else msg(err,r.error||"Lỗi lưu cấu hình");
+      }).catch(function(){bSave.disabled=false;msg(err,"Lỗi kết nối")});
+    };
+
+    var bTestGh=$("button",{class:"vla-btn sec",text:"🐙 Kiểm tra kết nối & đẩy thử GitHub"});
+    bTestGh.onclick=function(){
+      bTestGh.disabled=true;msg(err,"Đang kiểm tra GitHub API…",true);
+      api("admin-github-test",{}).then(function(r){
+        bTestGh.disabled=false;if(needAdmin(r))return;
+        if(r.ok)msg(err,"GitHub OK: "+r.repo+" ("+r.branch+") · "+r.status,true);
+        else msg(err,"GitHub lỗi: "+(r.error||"không rõ"));
+      }).catch(function(){bTestGh.disabled=false;msg(err,"Lỗi kết nối")});
+    };
+
+    var bSync=$("button",{class:"vla-btn sec",text:"🔄 Đồng bộ toàn bộ 5 game + Backup GitHub ngay"});
+    bSync.onclick=function(){
+      bSync.disabled=true;msg(err,"Đang chạy syncAll (có thể mất 10–15 giây)…",true);
+      api("sync-all",{}).then(function(r){
+        bSync.disabled=false;if(needAdmin(r))return;
+        var summary=Object.keys(r.games||{}).map(function(g){var x=r.games[g];return g+": "+(x.total||0)+" kỳ ("+(x.backup||"")+")"}).join(" · ");
+        msg(err,"Xong: "+summary,true);
+      }).catch(function(){bSync.disabled=false;msg(err,"Lỗi đồng bộ")});
+    };
+
+    var bClear=$("button",{class:"vla-btn red",text:"Xóa ghi đè KV (quay về Secrets trên Dashboard)"});
+    bClear.onclick=function(){
+      if(!confirm("Xóa cấu hình ghi đè trong KV và dùng lại Variables/Secrets gốc trên Cloudflare?"))return;
+      api("admin-config-clear",{}).then(function(r){if(needAdmin(r))return;render()});
+    };
+
+    tabBody.appendChild($("div",{class:"vla-sec"},[
+      $("h4",{text:"🐙 Cấu hình GitHub Backup (tự động lưu data/*.json)"}),
+      $("div",{class:"vla-lg",text:"Giá trị nhập tại đây được lưu bảo mật trong KV (cfg:runtime) và ghi đè Variables/Secrets trên Dashboard."}),
+      $("label",{text:"GITHUB_OWNER"}),owner,
+      $("label",{text:"GITHUB_REPO"}),repo,
+      $("label",{text:"GITHUB_BRANCH"}),branch,
+      $("label",{text:"GITHUB_TOKEN (Secret)"}),ghTok,
+      $("h4",{style:"margin-top:12px",text:"📲 Cảnh báo Telegram & Bảo mật API"}),
+      $("label",{text:"TELEGRAM_BOT_TOKEN (Secret)"}),tgTok,
+      $("label",{text:"TELEGRAM_CHAT_ID (cách nhau dấu phẩy)"}),tgChat,
+      $("label",{text:"APP_SHARED_SECRET (tùy chọn)"}),appSec,
+      bSave,bTestGh,bSync,bClear,err
+    ]));
+  });
+}
+
+function viewDevices(){
+  api("admin-devices").then(function(j){
+    if(needAdmin(j))return;tabBody.innerHTML="";if(!j.ok)return tabBody.appendChild($("div",{class:"vla-err",text:j.error||"Lỗi"}));
+    var wl=!!(j.policy&&j.policy.whitelist),D=j.devices,pend=D.filter(function(d){return!d.approved&&!d.blocked}),fresh=D.filter(function(d){return!d.reviewed&&!d.current});
+    if(fresh.length||(wl&&pend.length))tabBody.appendChild($("div",{class:"vla-warn",text:"⚠️ "+(fresh.length?fresh.length+" thiết bị MỚI/lạ chưa xem. ":"")+(wl&&pend.length?pend.length+" thiết bị đang chờ duyệt.":"")}));
+    var tg=$("button",{class:"vla-btn "+(wl?"sec":""),text:wl?"Tắt chế độ danh sách":"Bật: chỉ thiết bị được duyệt mới dùng app"});
+    tg.onclick=function(){act("admin-policy",{whitelist:!wl},wl?"Tắt chế độ danh sách? Mọi thiết bị biết mật khẩu sẽ dùng được app.":"Bật chế độ danh sách? Chỉ thiết bị này được giữ quyền; các thiết bị khác phải được bạn duyệt lại.")};
+    var nt=j.notify||{},ntx=nt.telegram?"Cảnh báo đẩy qua Telegram ✓ ("+(nt.telegramCount||1)+" nơi nhận)":"Chưa cấu hình cảnh báo đẩy Telegram — vào tab Cấu hình để nhập.";
+    var kids=[$("h4",{text:"Danh sách thiết bị được phép dùng app"}),$("div",{class:"vla-lg",text:wl?"ĐANG BẬT — thiết bị ngoài danh sách bị từ chối dù biết mật khẩu.":"ĐANG TẮT — thiết bị biết mật khẩu đều dùng được; thiết bị mới vẫn được ghi nhận và cảnh báo."}),tg];
+    if(pend.length){var all=$("button",{class:"vla-btn sec",text:"Duyệt tất cả thiết bị chưa duyệt ("+pend.length+")"});all.onclick=function(){act("admin-approve",{all:true},"Duyệt tất cả "+pend.length+" thiết bị?")};kids.push(all)}
+    kids.push($("div",{class:"vla-lg",text:ntx}));
+    var ts=$("button",{class:"vla-btn sec",text:"🔔 Gửi thử cảnh báo Telegram"});
+    ts.onclick=function(){ts.disabled=true;api("admin-test-alert",{}).then(function(r){ts.disabled=false;if(needAdmin(r))return;
+      if(!r.results)return alert(r.error||"Lỗi");
+      if(!r.results.length)return alert("Chưa gửi được. Thiếu cấu hình: "+((r.missing&&r.missing.length)?r.missing.join(", "):"TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"));
+      alert(r.results.map(function(x){return("Telegram "+x.to)+": "+(x.ok?"đã gửi ✓":"LỖI "+x.status+(x.error?" — "+x.error:""))}).join("\n"))})};
+    kids.push(ts);tabBody.appendChild($("div",{class:"vla-sec"},kids));
+    D.slice().sort(function(x,y){var r=function(d){return d.blocked?3:d.approved?2:1};return r(x)-r(y)||(y.lastSeen||0)-(x.lastSeen||0)}).forEach(function(d){
+      var online=Date.now()-d.lastSeen<20*60000,h=$("h4",{},[d.name||"Thiết bị"]);
+      if(d.current)h.appendChild($("span",{class:"vla-badge y",text:"Thiết bị này"}));
+      h.appendChild($("span",{class:"vla-badge "+(d.blocked?"r":d.approved?"g":"y"),text:d.blocked?"ĐÃ CHẶN":d.approved?"Được phép":(wl?"Chờ duyệt":"Chưa duyệt")}));
+      if(!d.reviewed&&!d.current)h.appendChild($("span",{class:"vla-badge r",text:"MỚI"}));
+      if(online&&!d.blocked)h.appendChild($("span",{class:"vla-badge",text:"Hoạt động"}));
+      var card=$("div",{class:"vla-dev"+(d.blocked?" bl":"")},[h,
+        $("div",{class:"m",text:"Mã: "+d.id.slice(0,8)+" · IP: "+d.ip+" · "+geo(d)+(d.org?" · "+d.org:"")}),
+        $("div",{class:"m",text:"Truy cập gần nhất: "+fmt(d.lastSeen)+" ("+ago(d.lastSeen)+")"}),
+        $("div",{class:"m",text:"Lần đầu: "+fmt(d.firstSeen)+" · "+d.logins+" lần đăng nhập"}),
+        $("div",{class:"m",text:d.ua||""})]);
+      var row=$("div",{class:"vla-row"}),B=function(t,c,fn){var b=$("button",{class:"vla-btn "+c,text:t});b.onclick=function(){b.disabled=true;fn()};row.appendChild(b)};
+      if(d.blocked){B("Bỏ chặn","sec",function(){act("admin-block",{deviceId:d.id,blocked:false})})}
+      else{
+        if(d.approved){if(!d.current)B("Thu hồi quyền","sec",function(){act("admin-approve",{deviceId:d.id,approved:false},"Thu hồi quyền của “"+d.name+"”?")})}
+        else B("✓ Duyệt (cho phép)","",function(){act("admin-approve",{deviceId:d.id,approved:true})});
+        if(!d.current)B("Chặn","red",function(){act("admin-block",{deviceId:d.id,blocked:true},"Chặn thiết bị “"+d.name+"”?")});
+      }
+      if(!d.reviewed&&!d.current)B("Đã xem","sec",function(){act("admin-review",{deviceId:d.id})});
+      if(!d.current)B("Xóa","sec",function(){act("admin-remove",{deviceId:d.id},"Xóa “"+d.name+"” khỏi danh sách?")});
+      if(row.children.length)card.appendChild(row);
+      tabBody.appendChild(card)});
+  });
+}
+var LT={"new-device":"Thiết bị MỚI","new-location":"Vị trí lạ","pending-login":"Thiết bị chưa được cấp quyền xin vào",approve:"Duyệt thiết bị",revoke:"Thu hồi quyền","approve-all":"Duyệt tất cả","policy-on":"Bật danh sách cho phép","policy-off":"Tắt danh sách cho phép",remove:"Xóa thiết bị","admin-open":"Mở quyền Admin","admin-fail":"Sai khóa Admin","config-update":"Cập nhật cấu hình Worker",login:"Đăng nhập",fail:"Sai mật khẩu","blocked-attempt":"Thiết bị bị chặn cố đăng nhập",logout:"Đăng xuất","logout-all":"Đăng xuất tất cả","logout-others":"Đăng xuất thiết bị khác","pw-change":"Đổi mật khẩu",block:"Chặn thiết bị",unblock:"Bỏ chặn",setup:"Thiết lập mật khẩu","setup-fail":"Sai khóa thiết lập"};
+function viewLog(){
+  api("admin-log").then(function(j){
+    if(needAdmin(j))return;tabBody.innerHTML="";if(!j.ok)return tabBody.appendChild($("div",{class:"vla-err",text:j.error||"Lỗi"}));
+    if(!j.log.length)tabBody.appendChild($("div",{class:"vla-lg",text:"Chưa có sự kiện"}));
+    j.log.forEach(function(e){var bad=/fail|blocked|new-device|new-location|pending/.test(e.type);
+      tabBody.appendChild($("div",{class:"vla-lg"},[$("b",{text:(bad?"⚠️ ":"")+(LT[e.type]||e.type)}),"  "+fmt(e.t),$("br"),(e.name||"")+(e.by?" (bởi "+e.by+")":"")+" · IP "+(e.ip||"?")+" · "+[e.city,e.country].filter(Boolean).join(", ")]))});
+  });
+}
+function secInput(ph){return $("input",{type:"password",placeholder:ph,autocomplete:"off"})}
+function viewSec(){
+  tabBody.innerHTML="";
+  var o=secInput("Mật khẩu hiện tại = khóa Admin (ADMIN_SETUP_KEY)"),n1=secInput("Mật khẩu mở app mới (≥ 8 ký tự)"),n2=secInput("Nhập lại mật khẩu mới"),err=$("div",{class:"vla-err"}),b=$("button",{class:"vla-btn",text:"Đổi mật khẩu app"});
+  b.onclick=function(){if(!o.value)return msg(err,"Nhập khóa Admin hiện tại");if(n1.value.length<8)return msg(err,"Mật khẩu mới tối thiểu 8 ký tự");if(n1.value!==n2.value)return msg(err,"Hai mật khẩu không khớp");b.disabled=true;msg(err,"Đang đổi…",true);
+    var rem=!!localStorage.getItem("vl_tok");
+    kdf(n1.value).then(function(k){return api("auth-change",{adminKey:o.value,newPw:k})}).then(function(j){b.disabled=false;
+      if(needAdmin(j))return;
+      if(j.ok){saveTok(j.token,j.exp,rem);AUTH.adm=null;msg(err,"Đã đổi mật khẩu app. Các thiết bị khác đã bị đăng xuất.",true);o.value=n1.value=n2.value=""}else msg(err,j.error||"Lỗi")})};
+  tabBody.appendChild($("div",{class:"vla-sec"},[$("h4",{text:"Đổi mật khẩu mở app"}),o,n1,n2,b,err]));
+  var e2=$("div",{class:"vla-err"}),b1=$("button",{class:"vla-btn sec",text:"Đăng xuất các thiết bị khác"}),b2=$("button",{class:"vla-btn sec",text:"Đăng xuất thiết bị này"}),b3=$("button",{class:"vla-btn red",text:"Đăng xuất TẤT CẢ thiết bị"});
+  b1.onclick=function(){if(!confirm("Đăng xuất mọi thiết bị khác?"))return;var rem=!!localStorage.getItem("vl_tok");api("auth-logout-others",{}).then(function(j){if(needAdmin(j))return;if(j.ok){saveTok(j.token,j.exp,rem);AUTH.adm=null;msg(e2,"Đã đăng xuất các thiết bị khác.",true)}else msg(e2,j.error||"Lỗi")})};
+  b2.onclick=function(){api("auth-logout",{}).then(function(){clearTok();location.reload()})};
+  b3.onclick=function(){if(!confirm("Đăng xuất TẤT CẢ thiết bị?"))return;api("auth-logout-all",{}).then(function(j){if(needAdmin(j))return;clearTok();location.reload()})};
+  tabBody.appendChild($("div",{class:"vla-sec"},[$("h4",{text:"Phiên đăng nhập"}),b1,b2,b3,e2,$("div",{class:"vla-lg",text:"Phiên hiện tại hết hạn: "+fmt(AUTH.exp)})]));
+}
+function initAdmin(){
+  var n=0,t0=0;
+  document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest(".logo");if(!el)return;var now=Date.now();if(now-t0>4000)n=0;t0=now;if(++n>=7){n=0;openPanel()}},true);
+  if(location.hash==="#admin")setTimeout(openPanel,300);
+  window.addEventListener("hashchange",function(){if(location.hash==="#admin")openPanel()});
+}
+})();
+</script>
 
 <header class="hdr">
   <div class="logo-row">
     <img src="icon.png" alt="Vietlott Gemini AI Real-time" class="logo" width="46" height="46">
     <div class="logo-t">
       <h1>Vietlott Gemini AI Real-time</h1>
-      <p>Live · TensorFlow.js</p>
+      <p>Live · Ensemble TensorFlow.js</p>
     </div>
   </div>
   <div class="hdr-r">
+    <button class="prof-pill" id="btnProfile" onclick="openProfileModal()" title="Chuyển hoặc tạo hồ sơ người dùng">👤 Mặc định</button>
     <button class="hb" id="btnTheme" onclick="toggleDark()" title="Sáng/Tối">🌙</button>
-    <button class="hb" id="btnSound" onclick="toggleSound()" title="Âm thanh">🔊</button>
+    <button class="hb" id="btnSound" onclick="toggleSound()" title="Bật/tắt âm thanh">🔇</button>
     <span class="live" id="dataStatus"><span class="ldot"></span><span id="dataStatusText">Live...</span></span>
   </div>
 </header>
@@ -276,7 +623,7 @@ body.light .set-row{background:rgba(0,0,0,.04);}
 <div class="main">
 <div class="card">
 
-  <div class="badge">PHIÊN BẢN AI PRO</div>
+  <div class="badge">GEMINI AI ENGINE v3</div>
   <div class="title">Dự Đoán Vietlott AI</div>
 
   <div class="live-panel" id="livePanel">
@@ -286,13 +633,11 @@ body.light .set-row{background:rgba(0,0,0,.04);}
       <span id="lpDrawId"><b>KỲ:</b> —</span>
     </div>
     <div class="lp-row">
-      <span id="lpNextPredict" style="color:#38bdf8;"><b>KỲ KẾ TIẾP:</b> Đang tính toán...</span>
-      <span id="lpCountdown" style="color:#fbbf24;"><b>ĐẾM NGƯỢC:</b> —</span>
-    </div>
-    <div class="lp-row">
       <span id="lpSource"><b>NGUỒN:</b> —</span>
       <span id="lpErr"><b>LỖI:</b> không</span>
     </div>
+    <div class="lp-row"><span id="lpNext"><b>KỲ KẾ TIẾP:</b> —</span><span id="lpCount"><b>ĐẾM NGƯỢC:</b> —</span></div>
+    <div class="lp-row" id="lpJackpot" style="display:none"></div>
     <div class="lp-row">
       <button type="button" class="g mini" onclick="refreshPublicData(true)">↻ Data công khai</button>
       <button type="button" class="g mini" onclick="initLive()">↻ Live KV</button>
@@ -300,28 +645,31 @@ body.light .set-row{background:rgba(0,0,0,.04);}
   </div>
 
   <div class="sec tf-zone grow">
-    <div class="sec-h">🧠 Huấn luyện TensorFlow AI</div>
-    <div class="game-select-wrap">
-      <select class="s" id="gameTypeTf" onchange="onGameChange()">
-        <option value="mega645">Mega 6/45</option>
-        <option value="power655">Power 6/55</option>
-        <option value="lotto535">Lotto 5/35</option>
-        <option value="max3d">Max 3D</option>
-        <option value="max3dplus">Max 3D+</option>
-        <option value="max3dpro" selected>Max 3D Pro</option>
+    <div class="sec-h">🧠 Huấn luyện Ensemble AI</div>
+    <div class="sel-row">
+      <div class="sel-wrap">
+        <select class="s" id="gameTypeTf" onchange="onGameChange()">
+          <option value="mega645">Mega 6/45</option>
+          <option value="power655">Power 6/55</option>
+          <option value="lotto535">Lotto 5/35</option>
+          <option value="bingo18">Bingo18</option>
+          <option value="max3d">Max 3D</option>
+          <option value="max3dplus">Max 3D+</option>
+          <option value="max3dpro" selected>Max 3D Pro</option>
+        </select>
+        <button type="button" class="def-star" id="btnDefGame" aria-label="Đặt game mặc định">☆</button>
+      </div>
+      <select class="s" id="algoSelect" onchange="onAlgoChange()">
+        <option value="ensemble">Ensemble AI</option>
+        <option value="tf-dense">TF-Dense</option>
+        <option value="rf">Random Forest</option>
+        <option value="bayes">Bayesian</option>
+        <option value="markov">Markov Chain</option>
+        <option value="freq-weighted">Frequency</option>
       </select>
+      <span class="auto-badge" id="autoBadge">✨ Tự động</span>
     </div>
-    <div class="algo-row">
-      <label style="font-size:.6rem;opacity:.85;font-weight:600;">THUẬT TOÁN:</label>
-      <select class="s" id="algoSelect" onchange="onAlgoManualChange()" style="font-size:.68rem;padding:3px 6px;">
-        <option value="auto">✨ Tự động chọn</option>
-        <option value="lstm">LSTM (Chuỗi thời gian)</option>
-        <option value="rf">Random Forest (Tổng hợp cây)</option>
-        <option value="bayes">Bayesian (Hậu nghiệm)</option>
-        <option value="markov">Markov Chain (Chuyển trạng thái)</option>
-      </select>
-      <span id="autoAlgoHint" style="font-size:.58rem;color:#34d399;font-weight:700;">✨ Tự động chọn</span>
-    </div>
+
     <div class="qty-row">
       <label>SỐ LƯỢNG BỘ SỐ DỰ ĐOÁN</label>
       <div class="qty-ctrl">
@@ -330,50 +678,221 @@ body.light .set-row{background:rgba(0,0,0,.04);}
         <button type="button" onclick="changePredictQty(1)" aria-label="Tăng">+</button>
       </div>
     </div>
+    <p class="hint" id="autoAlgoHint">Model: tự động</p>
     <div class="pbg"><div class="pfill" id="trainProgress"></div></div>
     <div class="log" id="trainLog">Sẵn sàng…</div>
     <div class="sets" id="predictionsList"></div>
+    <div class="odds-line" id="oddsLine"></div>
     <div class="game-label" id="resultGameLabel">Chọn game · nhấn HUẤN LUYỆN</div>
     <div id="resultArea"></div>
     <div id="scanArea"></div>
     <div class="meter">
       <div class="meter-t">
-        <span class="meter-l">🔥 Thước Đo Jackpot</span>
+        <span class="meter-l">🔥 Thước Đo Backtest AI</span>
         <span class="meter-b" id="meterBadge">CHỜ TÍNH...</span>
       </div>
       <div class="mbar-bg"><div class="mbar" id="meterBar"></div></div>
       <div class="meter-bot">
-        <span>Hội tụ AI: <b id="meterScore">0%</b></span>
+        <span>Vượt ngẫu nhiên: <b id="meterScore">0%</b></span>
         <span>Tích lũy: <b id="jackpotVal">—</b></span>
       </div>
     </div>
   </div>
 
   <div class="train-foot">
-    <button class="g primary" id="btnTrain" onclick="trainAndPredict()">🚀 HUẤN LUYỆN TENSORFLOW AI</button>
+    <button class="g primary" id="btnTrain" onclick="hapticTap();trainAndPredict()">🚀 HUẤN LUYỆN GEMINI AI</button>
   </div>
 
 </div>
 </div>
 
-<script>
-const WORKER_BASE = "https://gemini.nguy3nph.workers.dev/";
-const APP_SHARED_SECRET = "GEMINI_SECURE_TOKEN_2026";
-const VIETLOTT_PATH={mega645:"645",power655:"655",lotto535:"535",max3d:"max-3d",max3dplus:"max-3d-plus",max3dpro:"max-3dpro"};
-const GAME_NAMES={mega645:"Mega 6/45",power655:"Power 6/55",lotto535:"Lotto 5/35",max3d:"Max 3D",max3dplus:"Max 3D+",max3dpro:"Max 3D Pro",keno:"Keno",bingo:"Bingo 18"};
+<!-- Modal Hồ sơ người dùng tách biệt -->
+<div id="vl-prof-modal" onclick="if(event.target===this)closeProfileModal()">
+  <div class="vlp-box">
+    <h3>👤 Hồ sơ người dùng trên thiết bị</h3>
+    <p>Mỗi hồ sơ lưu riêng game mặc định, thuật toán ưa thích và số lượng bộ số khi dùng chung trình duyệt.</p>
+    <div id="vlp-list"></div>
+    <div class="vlp-add">
+      <input type="text" id="vlp-name" placeholder="Tên hồ sơ mới (VD: Anh Nguyên)" maxlength="24">
+      <button type="button" class="vlp-btn" onclick="createUserProfile()">+ Tạo</button>
+    </div>
+    <div style="margin-top:10px;text-align:right">
+      <button type="button" class="vlp-btn sec" onclick="closeProfileModal()">Đóng</button>
+    </div>
+  </div>
+</div>
 
+<script id="vl-user-profile">
+/* ===== MỤC 2: HỒ SƠ NGƯỜI DÙNG TÁCH BIỆT TRÊN TRÌNH DUYỆT ===== */
+(function(){
+  var PROF_LIST_KEY="vl_profiles_v1";
+  var PROF_CUR_KEY="vl_profile_active_v1";
+  var N={mega645:"Mega 6/45",power655:"Power 6/55",lotto535:"Lotto 5/35",bingo18:"Bingo18",max3d:"Max 3D",max3dplus:"Max 3D+",max3dpro:"Max 3D Pro"};
+
+  function getProfiles(){
+    try{
+      var arr=JSON.parse(localStorage.getItem(PROF_LIST_KEY)||"null");
+      if(Array.isArray(arr)&&arr.length) return arr;
+    }catch(e){}
+    return [{id:"default",name:"Mặc định",defaultGame:"max3dpro",algo:null,qty:2}];
+  }
+  function saveProfiles(arr){
+    try{localStorage.setItem(PROF_LIST_KEY,JSON.stringify(arr));}catch(e){}
+  }
+  function getActiveId(){
+    try{return localStorage.getItem(PROF_CUR_KEY)||"default";}catch(e){return "default";}
+  }
+  function getActiveProfile(){
+    var arr=getProfiles(),id=getActiveId();
+    return arr.find(function(p){return p.id===id})||arr[0];
+  }
+  function updateActiveProfile(patch){
+    var arr=getProfiles(),cur=getActiveProfile();
+    arr=arr.map(function(p){return p.id===cur.id?Object.assign({},p,patch):p});
+    saveProfiles(arr);
+    paintProfileBadge();
+    paintDefaultStar();
+  }
+  function paintProfileBadge(){
+    var btn=document.getElementById("btnProfile");
+    if(!btn) return;
+    var p=getActiveProfile();
+    btn.textContent="👤 "+p.name;
+  }
+  function paintDefaultStar(){
+    var sel=document.getElementById("gameTypeTf"),btn=document.getElementById("btnDefGame");
+    if(!sel||!btn) return;
+    var p=getActiveProfile();
+    var is=p.defaultGame && p.defaultGame===sel.value;
+    btn.textContent=is?"★":"☆";
+    btn.classList.toggle("on",!!is);
+    btn.title=is?("Game mặc định của hồ sơ “"+p.name+"” — bấm để bỏ"):("Đặt làm game mặc định cho hồ sơ “"+p.name+"”");
+  }
+  function applyProfileToUI(reloadLive){
+    var p=getActiveProfile();
+    paintProfileBadge();
+    var sel=document.getElementById("gameTypeTf");
+    if(sel && p.defaultGame && [].some.call(sel.options,function(o){return o.value===p.defaultGame})){
+      sel.value=p.defaultGame;
+      if(typeof currentGame!=="undefined") currentGame=p.defaultGame;
+    }
+    var algoSel=document.getElementById("algoSelect");
+    if(algoSel){
+      if(p.algo && [].some.call(algoSel.options,function(o){return o.value===p.algo})){
+        algoSel.value=p.algo;
+        if(typeof algoManual!=="undefined") algoManual=true;
+        var ab=document.getElementById("autoBadge");if(ab)ab.style.display="none";
+      } else {
+        if(typeof applyAutoAlgo==="function") applyAutoAlgo();
+      }
+    }
+    if(typeof predictQty!=="undefined" && p.qty){
+      predictQty=Math.max(1,Math.min(10,parseInt(p.qty,10)||2));
+      var qel=document.getElementById("predictQtyVal");if(qel)qel.textContent=String(predictQty);
+    }
+    paintDefaultStar();
+    if(reloadLive && typeof onGameChange==="function") onGameChange();
+  }
+
+  window.__VL_PROFILE={
+    getActiveProfile:getActiveProfile,
+    updateActiveProfile:updateActiveProfile,
+    paintDefaultStar:paintDefaultStar,
+    applyProfileToUI:applyProfileToUI
+  };
+
+  window.openProfileModal=function(){
+    var modal=document.getElementById("vl-prof-modal"),list=document.getElementById("vlp-list");
+    if(!modal||!list) return;
+    var arr=getProfiles(),cur=getActiveProfile();
+    list.innerHTML="";
+    arr.forEach(function(p){
+      var row=document.createElement("div");
+      row.className="vlp-item"+(p.id===cur.id?" act":"");
+      var info=document.createElement("div");
+      info.innerHTML="<b>"+p.name+"</b><div style='font-size:.64rem;opacity:.75'>Game: "+(N[p.defaultGame]||"Chưa đặt")+" · "+(p.qty||2)+" bộ</div>";
+      var acts=document.createElement("div");
+      acts.style.display="flex";acts.style.gap="4px";
+      if(p.id!==cur.id){
+        var bUse=document.createElement("button");bUse.className="vlp-btn";bUse.textContent="Chọn";
+        bUse.onclick=function(){
+          localStorage.setItem(PROF_CUR_KEY,p.id);
+          applyProfileToUI(true);
+          closeProfileModal();
+          try{logTrain("<b>[Hồ sơ]</b> Chuyển sang “"+p.name+"”");}catch(e){}
+        };
+        acts.appendChild(bUse);
+      }
+      if(p.id!=="default"){
+        var bDel=document.createElement("button");bDel.className="vlp-btn red";bDel.textContent="Xóa";
+        bDel.onclick=function(){
+          if(!confirm("Xóa hồ sơ “"+p.name+"”?"))return;
+          var nextArr=getProfiles().filter(function(x){return x.id!==p.id});
+          saveProfiles(nextArr);
+          if(getActiveId()===p.id) localStorage.setItem(PROF_CUR_KEY,"default");
+          openProfileModal();
+          applyProfileToUI(true);
+        };
+        acts.appendChild(bDel);
+      }
+      row.appendChild(info);row.appendChild(acts);list.appendChild(row);
+    });
+    modal.classList.add("on");
+  };
+  window.closeProfileModal=function(){
+    var modal=document.getElementById("vl-prof-modal");
+    if(modal) modal.classList.remove("on");
+  };
+  window.createUserProfile=function(){
+    var inp=document.getElementById("vlp-name");
+    var nm=(inp&&inp.value||"").trim();
+    if(!nm) return;
+    var arr=getProfiles();
+    var id="u_"+Date.now().toString(36);
+    var sel=document.getElementById("gameTypeTf");
+    arr.push({id:id,name:nm,defaultGame:sel?sel.value:"max3dpro",algo:null,qty:typeof predictQty!=="undefined"?predictQty:2});
+    saveProfiles(arr);
+    localStorage.setItem(PROF_CUR_KEY,id);
+    if(inp) inp.value="";
+    applyProfileToUI(false);
+    openProfileModal();
+    try{logTrain("<b>[Hồ sơ]</b> Đã tạo và kích hoạt hồ sơ “"+nm+"”");}catch(e){}
+  };
+
+  document.addEventListener("DOMContentLoaded",function(){
+    var sel=document.getElementById("gameTypeTf"),btn=document.getElementById("btnDefGame");
+    if(btn && sel){
+      btn.addEventListener("click",function(){
+        var p=getActiveProfile();
+        var next=p.defaultGame===sel.value?null:sel.value;
+        updateActiveProfile({defaultGame:next});
+        try{logTrain("<b>[Hồ sơ · "+p.name+"]</b> "+(next?("Đặt game mặc định: "+N[next]):"Đã bỏ game mặc định"));}catch(e){}
+      });
+      sel.addEventListener("change",paintDefaultStar);
+    }
+    applyProfileToUI(false);
+  });
+})();
+</script>
+
+<script>
+const WORKER_BASE="https://gemini.nguy3nph.workers.dev/";
+const APP_SHARED_SECRET="";
+const VIETLOTT_PATH={mega645:"645",power655:"655",lotto535:"535",max3d:"max-3d",max3dpro:"max-3dpro",max3dplus:"max-3d"};
+const GAME_NAMES={mega645:"Mega 6/45",power655:"Power 6/55",lotto535:"Lotto 5/35",bingo18:"Bingo18",max3d:"Max 3D",max3dplus:"Max 3D+",max3dpro:"Max 3D Pro",keno:"Keno",bingo:"Bingo 18"};
 const PUBLIC_JSONL={
   mega645:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power645.jsonl",
   power655:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power655.jsonl",
   lotto535:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/power535.jsonl",
+  bingo18:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/bingo18.jsonl",
   max3d:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl",
-  max3dplus:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_plus.jsonl",
+  max3dplus:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d.jsonl",
   max3dpro:"https://raw.githubusercontent.com/vietvudanh/vietlott-data/main/data/3d_pro.jsonl"
 };
 
 let rawDraws=[];
 let currentGame="max3dpro";
-let soundEnabled=true;
+let soundEnabled=false;
 let audioCtx=null;
 let lastMeterScore=0;
 let lastPredictionProbs=null;
@@ -384,20 +903,21 @@ let lastLiveError="";
 let trainCount=0;
 let predictQty=2;
 let publicCache={};
-let manualAlgoOverride=false;
-let countdownTimer=null;
 
 function changePredictQty(delta){
-  predictQty=Math.max(1,Math.min(10, predictQty+delta));
+  predictQty=Math.max(1,Math.min(maxQty(), predictQty+delta));
   var el=document.getElementById("predictQtyVal");
   if(el) el.textContent=String(predictQty);
+  if(window.__VL_PROFILE) window.__VL_PROFILE.updateActiveProfile({qty:predictQty});
   playClick();
 }
-function getPredictQty(){ return Math.max(1,Math.min(10, predictQty||2)); }
+function getPredictQty(){
+  return Math.max(1,Math.min(maxQty(), predictQty||2));
+}
 
 (function(){
   try{
-    var m={name:"Vietlott Gemini AI Real-time",short_name:"Gemini AI RT",description:"Vietlott Gemini AI Real-time",start_url:"./index.html",display:"standalone",background_color:"#141e30",theme_color:"#141e30",icons:[{src:"icon.png",sizes:"192x192",type:"image/png"},{src:"icon.png",sizes:"512x512",type:"image/png"}]};
+    var m={name:"Vietlott Gemini AI Real-time",short_name:"Gemini AI Real-time",description:"Vietlott Gemini AI Real-time",start_url:"./index.html",display:"standalone",background_color:"#141e30",theme_color:"#141e30",icons:[{src:"icon.png",sizes:"192x192",type:"image/png"},{src:"icon.png",sizes:"512x512",type:"image/png"}]};
     var u=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));
     var el=document.getElementById("pwa-manifest-link"); if(el) el.href=u;
   }catch(e){}
@@ -410,27 +930,51 @@ function toggleSound(){soundEnabled=!soundEnabled;document.getElementById("btnSo
 function toggleDark(){var L=document.body.classList.toggle("light");document.documentElement.classList.toggle("dark",!L);document.getElementById("btnTheme").textContent=L?"☀️":"🌙";playClick()}
 document.addEventListener("touchstart",initAudio,{once:true});
 document.addEventListener("click",initAudio,{once:true});
-function vibratePhone(){if(navigator.vibrate)navigator.vibrate(160)}
+var _hapLbl=null;
+function hapticTap(){
+  try{if(navigator.vibrate){navigator.vibrate(60);return}}catch(e){}
+  try{
+    if(!_hapLbl){
+      var l=document.createElement("label");l.setAttribute("aria-hidden","true");
+      l.style.cssText="position:fixed;left:-100px;top:-100px;width:1px;height:1px;opacity:0;pointer-events:none;";
+      var i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.body.appendChild(l);_hapLbl=l;
+    }
+    _hapLbl.click();
+  }catch(e){}
+}
+function vibratePhone(){try{if(navigator.vibrate)navigator.vibrate(160);else hapticTap()}catch(e){}}
 function fireworks(){if(typeof confetti==="function"){confetti({particleCount:60,spread:55,origin:{y:0.55}});setTimeout(function(){confetti({particleCount:30,angle:60,spread:40,origin:{x:0,y:0.6}})},150);setTimeout(function(){confetti({particleCount:30,angle:120,spread:40,origin:{x:1,y:0.6}})},250)}}
 
 function setResultLabel(gameType, mode){
   var name=GAME_NAMES[gameType]||gameType;
   var el=document.getElementById("resultGameLabel");
   if(!el) return;
-  if(mode==="ai") el.textContent="AI dự đoán · "+name;
-  else el.textContent="Dự đoán · "+name;
+  el.textContent=(mode==="ai"?"AI dự đoán · ":"Dự đoán · ")+name;
+}
+
+function diceTier(sum){
+  if(sum<=9) return "Nhỏ";
+  if(sum<=11) return "Hòa";
+  return "Lớn";
 }
 
 function renderBalls(numbers, gameType){
   if(!numbers||!numbers.length) return "";
+  if(gameType==="bingo18"){
+    var d3=numbers.slice(0,3).map(function(n){return parseInt(n,10)||0});
+    var sum=d3.reduce(function(a,b){return a+b},0);
+    return d3.map(function(n){return '<span class="ball b-bingo18">'+n+'</span>'}).join("")
+      +'<span class="dice-chip">Σ'+sum+' · '+diceTier(sum)+'</span>';
+  }
   var isDigit=String(gameType).indexOf("max3d")===0;
   if(isDigit){
+    var dCls=gameType==="max3dpro"?"b-max3dpro":(gameType==="max3dplus"?"b-max3dplus":"b-max3d");
     if(numbers.length>=2){
-      return numbers[0].toString().split("").map(function(d){return '<span class="ball b-max3d">'+d+'</span>'}).join("")
+      return numbers[0].toString().split("").map(function(d){return '<span class="ball '+dCls+'">'+d+'</span>'}).join("")
         +'<span class="div3d"></span>'
-        +numbers[1].toString().split("").map(function(d){return '<span class="ball b-max3d">'+d+'</span>'}).join("");
+        +numbers[1].toString().split("").map(function(d){return '<span class="ball '+dCls+'">'+d+'</span>'}).join("");
     }
-    return numbers[0].toString().split("").map(function(d){return '<span class="ball b-max3d">'+d+'</span>'}).join("");
+    return numbers[0].toString().split("").map(function(d){return '<span class="ball '+dCls+'">'+d+'</span>'}).join("");
   }
   if(gameType==="power655"&&numbers.length>=7){
     var main=numbers.slice(0,6).map(function(n){return '<span class="ball b-power">'+(n<10?"0"+n:n)+'</span>'}).join("");
@@ -443,8 +987,6 @@ function renderBalls(numbers, gameType){
   var cls="b-mega";
   if(gameType==="power655") cls="b-power";
   else if(gameType==="lotto535") cls="b-lotto";
-  else if(gameType==="keno") cls="b-keno";
-  else if(gameType==="bingo") cls="b-bingo";
   return numbers.map(function(n){
     var label=(typeof n==="number"&&n<10)?"0"+n:n;
     return '<span class="ball '+cls+'">'+label+'</span>';
@@ -455,66 +997,20 @@ function displayResult(numbers, gameType, mode){
   document.getElementById("scanArea").innerHTML="";
   setResultLabel(gameType||currentGame, mode||"quick");
 }
-function showScan(cb){
-  document.getElementById("resultArea").innerHTML="";
-  document.getElementById("scanArea").innerHTML="<div class='scan'>🤖 AI đang phân tích dữ liệu thật...</div>";
-  playClick();vibratePhone();
-  setTimeout(function(){document.getElementById("scanArea").innerHTML="";cb();playResult();fireworks()},850);
-}
 
 function gameSpec(gameType){
+  if(gameType==="bingo18") return {maxN:6,count:3,special:false,isDigit:false,isDice:true};
   if(gameType==="power655") return {maxN:55,count:6,special:true,specialMax:55,isDigit:false};
   if(gameType==="lotto535") return {maxN:35,count:5,special:true,specialMax:12,isDigit:false};
-  if(gameType==="keno") return {maxN:80,count:10,special:false,isDigit:false};
-  if(gameType==="bingo") return {maxN:90,count:18,special:false,isDigit:false};
   if(String(gameType).indexOf("max3d")===0) return {maxN:10,count:3,special:false,isDigit:true,pairs:gameType!=="max3d"};
   return {maxN:45,count:6,special:false,isDigit:false};
 }
 
-function getRecommendedAlgo(gameType){
-  if(gameType==="mega645"||gameType==="power655") return "lstm";
-  if(gameType==="lotto535") return "rf";
-  if(gameType==="max3d") return "bayes";
-  if(gameType==="max3dplus"||gameType==="max3dpro") return "markov";
-  return "lstm";
-}
-
-function updateAlgoSelectionUI(){
-  var gt=document.getElementById("gameTypeTf").value;
-  var rec=getRecommendedAlgo(gt);
-  var sel=document.getElementById("algoSelect");
-  var hint=document.getElementById("autoAlgoHint");
-  if(!manualAlgoOverride){
-    sel.value="auto";
-    var names={lstm:"LSTM",rf:"Random Forest",bayes:"Bayesian",markov:"Markov Chain"};
-    hint.textContent="✨ Tự động chọn ("+names[rec]+")";
-    hint.style.display="inline";
-  } else {
-    hint.style.display="none";
-  }
-}
-
-function onAlgoManualChange(){
-  var val=document.getElementById("algoSelect").value;
-  if(val==="auto"){
-    manualAlgoOverride=false;
-  } else {
-    manualAlgoOverride=true;
-  }
-  updateAlgoSelectionUI();
-}
-
-function getActiveAlgo(){
-  var val=document.getElementById("algoSelect").value;
-  if(val!=="auto") return val;
-  return getRecommendedAlgo(document.getElementById("gameTypeTf").value);
-}
-
-function buildFreqProbs(gameType){
+function buildFreqProbs(gameType, drawsArg){
   var spec=gameSpec(gameType);
   var featureSize=spec.isDigit?10:spec.maxN;
   var freqs=new Array(featureSize).fill(0);
-  var draws=rawDraws||[];
+  var draws=drawsArg||rawDraws||[];
   if(!draws.length) return freqs.map(function(){return 1/featureSize});
 
   draws.forEach(function(d){
@@ -525,6 +1021,11 @@ function buildFreqProbs(gameType){
           var v=parseInt(ch,10);
           if(v>=0&&v<10) freqs[v]++;
         });
+      });
+    } else if(spec.isDice){
+      d.numbers.slice(0,3).forEach(function(n){
+        var idx=(typeof n==="number"?n:parseInt(n,10))-1;
+        if(idx>=0&&idx<6) freqs[idx]++;
       });
     } else {
       var mains=gameType==="lotto535"?d.numbers.slice(0,5):d.numbers.slice(0,spec.count);
@@ -538,37 +1039,87 @@ function buildFreqProbs(gameType){
   return freqs.map(function(f){return Math.max(f/maxF, 0.02)});
 }
 
-function getActiveProbs(gameType){
-  var spec=gameSpec(gameType);
-  var featureSize=spec.isDigit?10:spec.maxN;
-  if(lastPredictionProbs && lastPredictionProbs.length===featureSize){
-    return lastPredictionProbs.slice();
-  }
-  return buildFreqProbs(gameType);
+function maxQty(){
+  var sp=gameSpec(document.getElementById("gameTypeTf")?document.getElementById("gameTypeTf").value:currentGame);
+  if(sp.isDice) return 10;
+  return sp.isDigit?10:Math.min(10,Math.floor(sp.maxN/sp.count));
 }
-
-function weightedSampleUnique(candidates, count, used){
-  var pool=candidates.map(function(c){
-    return {number:c.number, prob:c.prob, w: used && used.has(c.number) ? c.prob*0.12 : Math.max(c.prob,0.001)};
-  });
-  var selected=[];
-  for(var i=0;i<count&&pool.length;i++){
-    var total=pool.reduce(function(s,x){return s+x.w},0);
-    if(total<=0) total=1;
-    var r=Math.random()*total;
-    for(var j=0;j<pool.length;j++){
-      r-=pool[j].w;
-      if(r<=0 || j===pool.length-1){ selected.push(pool[j].number); pool.splice(j,1); break; }
+function partitionSets(pool,q,rot){
+  var out=[],i;for(i=0;i<q;i++)out.push([]);
+  for(var j=0;j<pool.length;j++){var layer=Math.floor(j/q),pos=j%q,base=layer%2?q-1-pos:pos;out[(base+rot*layer)%q].push(pool[j]);}
+  return out;
+}
+function setGeom(gameType,qty){
+  var spec=gameSpec(gameType),c,q,N;
+  if(spec.isDice){
+    q=Math.max(1,Math.min(qty||1,56));
+    return {spec:spec,c:3,q:q,N:56,need:q,W:Math.max(1,56-q+1),R:1};
+  }
+  if(spec.isDigit){c=spec.pairs?2:1;q=Math.max(1,qty);N=1000;}
+  else{c=spec.count;q=Math.max(1,Math.min(qty,Math.floor(spec.maxN/c)));N=spec.maxN;}
+  return {spec:spec,c:c,q:q,N:N,need:q*c,W:N-q*c+1,R:q};
+}
+function rankDiceTriples(probs, D){
+  var raw=(probs&&probs.length===6)?probs.slice():buildFreqProbs("bingo18",D);
+  var sm=raw.reduce(function(a,b){return a+Math.max(0,b)},0)||1;
+  var qv=raw.map(function(x){return Math.max(0,x)/sm});
+  var fact=[1,1,2,6],out=[];
+  for(var a=1;a<=6;a++){
+    for(var b=a;b<=6;b++){
+      for(var c=b;c<=6;c++){
+        var cnt=[0,0,0,0,0,0];
+        cnt[a-1]++;cnt[b-1]++;cnt[c-1]++;
+        var mult=6/(fact[cnt[0]]*fact[cnt[1]]*fact[cnt[2]]*fact[cnt[3]]*fact[cnt[4]]*fact[cnt[5]]);
+        var p=mult*qv[a-1]*qv[b-1]*qv[c-1];
+        out.push({set:[a,b,c],prob:p});
+      }
     }
   }
-  return selected;
+  out.sort(function(x,y){return y.prob-x.prob||(x.set[0]-y.set[0])||(x.set[1]-y.set[1])||(x.set[2]-y.set[2])});
+  return out;
+}
+function variantTotal(gameType,qty){var g=setGeom(gameType,qty);return g.W*g.R;}
+
+/** Cân bằng tổng dãy số theo vùng chuẩn xác của game (loại bỏ các tổ hợp lệch cực đoan) */
+function sumRangeScore(gameType, nums){
+  if(gameType==="mega645"){var s=nums.reduce(function(a,b){return a+b},0);return Math.exp(-Math.pow((s-138)/38,2));}
+  if(gameType==="power655"){var s2=nums.slice(0,6).reduce(function(a,b){return a+b},0);return Math.exp(-Math.pow((s2-168)/45,2));}
+  if(gameType==="lotto535"){var s3=nums.slice(0,5).reduce(function(a,b){return a+b},0);return Math.exp(-Math.pow((s3-90)/26,2));}
+  return 1;
 }
 
-function rankAllTriplets(gameType, probs){
+function buildSetsDet(gameType, probs, qty, variant, D){
+  D=D||rawDraws||[];variant=variant||0;
+  var g=setGeom(gameType,qty),spec=g.spec;
+  if(spec.isDice){
+    var rankedDice=rankDiceTriples(probs,D);
+    var Tdice=g.W*g.R,vd=((variant%Tdice)+Tdice)%Tdice,wd=Math.floor(vd/g.R);
+    return rankedDice.slice(wd,wd+g.q).map(function(x){return x.set.slice()});
+  }
+  var order;
+  if(spec.isDigit){order=rankAllTriplets(gameType,probs,D).map(function(r){return r.s});}
+  else{
+    var raw=Array.from((probs&&probs.length===spec.maxN)?probs:buildFreqProbs(gameType,D));
+    order=raw.map(function(p,i){return {n:i+1,p:p}}).sort(function(a,b){return b.p-a.p||a.n-b.n}).map(function(x){return x.n});
+  }
+  var T=g.W*g.R,v=((variant%T)+T)%T,r=v%g.R,w=Math.floor(v/g.R);
+  var sets=partitionSets(order.slice(w,w+g.need),g.q,r);
+  if(!spec.isDigit) sets=sets.map(function(x){return x.sort(function(a,b){return a-b})});
+  if(gameType==="lotto535"){
+    var f=new Array(12).fill(0);D.forEach(function(d){if(d.numbers&&d.numbers.length>=6){var x=d.numbers[5];if(x>=1&&x<=12)f[x-1]++}});
+    var so=f.map(function(c,i){return {n:i+1,c:c}}).sort(function(a,b){return b.c-a.c||a.n-b.n});
+    sets=sets.map(function(x,i){return x.concat([so[(i+v)%12].n])});
+  }
+  return sets;
+}
+function canonSig(sets){return JSON.stringify(sets.map(function(x){return x.join(",")}).sort())}
+
+function rankAllTriplets(gameType, probs, D){
+  D=D||rawDraws||[];
   var posFreq=[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]];
   var digitFreq=[0,0,0,0,0,0,0,0,0,0];
   var seen={};
-  (rawDraws||[]).forEach(function(d){
+  D.forEach(function(d){
     if(!d||!d.numbers) return;
     d.numbers.forEach(function(s){
       s=String(s).replace(/\D/g,"").padStart(3,"0").slice(-3);
@@ -583,11 +1134,16 @@ function rankAllTriplets(gameType, probs){
   var posTotals=[0,0,0];
   for(var p=0;p<3;p++){
     for(var i=0;i<10;i++){
-      if(digProbs) posFreq[p][i]+=digProbs[i]*2;
+      if(digProbs) posFreq[p][i]+=digProbs[i]*2.4;
       posTotals[p]+=posFreq[p][i]+1;
     }
   }
   var totalD=digitFreq.reduce(function(a,b){return a+b},0)||1;
+  var T3=[0,1,2].map(function(){return Array.from({length:10},function(){return new Array(10).fill(0.01)})}),mk=[0,1,2].map(function(){return new Array(10).fill(0)}),rd=D;
+  function trip(x){return String(x).replace(/\D/g,"").padStart(3,"0").slice(-3)}
+  for(var i2=1;i2<rd.length;i2++){var A2=rd[i2].numbers||[],B2=rd[i2-1].numbers||[],m2=Math.min(A2.length,B2.length);for(var j2=0;j2<m2;j2++){var sa=trip(A2[j2]),sb=trip(B2[j2]);for(var p2=0;p2<3;p2++)T3[p2][+sa[p2]][+sb[p2]]+=1}}
+  ((rd[0]&&rd[0].numbers)||[]).forEach(function(x){var s0=trip(x);for(var p2=0;p2<3;p2++){var row=T3[p2][+s0[p2]],sm=row.reduce(function(u,v){return u+v},0);for(var v2=0;v2<10;v2++)mk[p2][v2]+=row[v2]/sm}});
+  for(var p3=0;p3<3;p3++){var tt=mk[p3].reduce(function(u,v){return u+v},0);for(var v3=0;v3<10;v3++)mk[p3][v3]=tt?mk[p3][v3]/tt:0.1}
   var ranked=[];
   for(var n=0;n<1000;n++){
     var s=(""+n).padStart(3,"0");
@@ -600,6 +1156,7 @@ function rankAllTriplets(gameType, probs){
       var v=parseInt(s.charAt(p),10);
       sc*=(1+0.12*(digitFreq[v]/totalD));
     }
+    for(var p4=0;p4<3;p4++){sc*=mk[p4][parseInt(s.charAt(p4),10)]*10}
     if(seen[s]) sc*=Math.pow(0.4, seen[s]);
     ranked.push({s:s, score:sc, seen:seen[s]||0});
   }
@@ -607,95 +1164,10 @@ function rankAllTriplets(gameType, probs){
   return ranked;
 }
 
-var _digitRankCursor={};
-var _rankedCache={key:"",list:null};
-function digitSessionOffset(){
-  var id=(rawDraws&&rawDraws[0]&&rawDraws[0].id)||"0";
-  var n=parseInt(String(id).replace(/\D/g,""),10)||0;
-  return (n*17 + trainCount*31) % 900;
-}
-
-function pickMax3dTickets(gameType, probs, count){
-  var key=gameType+"|"+(probs?probs.map(function(x){return x.toFixed(3)}).join(","):"freq")+"|t"+trainCount;
-  if(_rankedCache.key!==key||!_rankedCache.list){
-    _rankedCache={key:key, list:rankAllTriplets(gameType, probs)};
-  }
-  var ranked=_rankedCache.list;
-  var start=digitSessionOffset();
-  var tickets=[];
-  var usedTrip=new Set();
-  var i=0;
-  while(tickets.length<count && i<ranked.length){
-    var a=ranked[(start+i)%ranked.length].s;
-    i++;
-    if(usedTrip.has(a)) continue;
-    var b=null;
-    for(var j=0;j<80;j++){
-      var cand=ranked[(start+i+j)%ranked.length].s;
-      if(cand!==a && !usedTrip.has(cand)){ b=cand; break; }
-    }
-    if(!b) continue;
-    usedTrip.add(a); usedTrip.add(b);
-    if(gameType==="max3d") tickets.push([a]);
-    else if(gameType==="max3dplus") tickets.push([a,b]);
-    else tickets.push([a,b]);
-    i+=3;
-  }
-  return tickets;
-}
-
-function sampleFromProbs(gameType, probs){
-  var spec=gameSpec(gameType);
-  if(spec.isDigit){
-    var tix=pickMax3dTickets(gameType, probs, 1);
-    return tix[0]||["000","001"];
-  }
-  var featureSize=spec.maxN;
-  var raw=probs&&probs.length===featureSize?probs:buildFreqProbs(gameType);
-  var candidates=raw.map(function(p,i){return {number:i+1,prob:Math.max(p,0.001)}});
-  var used=new Set();
-  var main=weightedSampleUnique(candidates, spec.count, used).sort(function(a,b){return a-b});
-  main.forEach(function(n){used.add(n)});
-  if(spec.special){
-    if(gameType==="power655"){
-      var remain=candidates.filter(function(x){return !used.has(x.number)});
-      var sp=weightedSampleUnique(remain,1,used)[0];
-      if(sp==null){ for(var i=1;i<=55;i++) if(!used.has(i)){ sp=i; break; } }
-      return main.concat([sp]);
-    }
-    if(gameType==="lotto535"){
-      var spFreq=new Array(12).fill(0);
-      (rawDraws||[]).forEach(function(d){
-        if(d.numbers&&d.numbers.length>=6){
-          var s=d.numbers[5];
-          if(s>=1&&s<=12) spFreq[s-1]++;
-        }
-      });
-      var maxS=Math.max.apply(null,spFreq.concat([1]));
-      var spCand=spFreq.map(function(f,i){return {number:i+1,prob:Math.max(f/maxS,0.05)}});
-      var sp=weightedSampleUnique(spCand,1,new Set())[0]||(1+Math.floor(Math.random()*12));
-      return main.concat([sp]);
-    }
-  }
-  return main;
-}
-
-function syncGameSelectors(type){
-  var prev=currentGame;
-  currentGame=type;
-  var tf=document.getElementById("gameTypeTf");
-  if(["mega645","power655","lotto535","max3d","max3dplus","max3dpro"].indexOf(type)>=0) tf.value=type;
-  updateAlgoSelectionUI();
-  setResultLabel(type,"quick");
-  updateNextDrawPrediction(type);
-  if(prev!==type){
-    lastPredictionProbs=null;
-    resetMeter();
-  }
-}
-
+/* ========== DYNAMIC JACKPOT / BACKTEST METER ========== */
 function resetMeter(){
-  lastMeterScore=0;
+  var _pl=document.getElementById("predictionsList");if(_pl&&!_pl.children.length)document.body.classList.remove("has-sets");
+  lastMeterScore=0;lastSetScores=[];var _ol=document.getElementById("oddsLine");if(_ol)_ol.textContent="";
   document.getElementById("meterBar").style.width="0%";
   document.getElementById("meterScore").textContent="0%";
   var b=document.getElementById("meterBadge");
@@ -705,87 +1177,114 @@ function resetMeter(){
   b.style.border="";
   b.style.animation="";
 }
-
-function computeDynamicMeter(probs, generatedSets, gameType, dataLen){
-  if(!probs||!generatedSets||!generatedSets.length) return 0;
-  var isDigit=String(gameType).indexOf("max3d")===0;
-  var arr=Array.from(probs);
-  var sorted=arr.slice().sort(function(a,b){return b-a});
-  var n=arr.length;
-
-  var meanProb=0, countNums=0;
-  generatedSets.forEach(function(set){
-    if(isDigit){
-      String(set.join("")).split("").forEach(function(ch){
-        var d=parseInt(ch,10);
-        if(!isNaN(d)&&d<arr.length){ meanProb+=arr[d]; countNums++; }
-      });
-    } else {
-      set.forEach(function(num){
-        if(typeof num!=="number") return;
-        var idx=num-1;
-        if(idx>=0&&idx<arr.length){ meanProb+=arr[idx]; countNums++; }
-      });
-    }
-  });
-  meanProb=countNums>0?meanProb/countNums:0.1;
-
-  var topK=Math.max(1,Math.floor(n*0.1));
-  var sumAll=sorted.reduce(function(s,v){return s+v},0)||1;
-  var topMass=sorted.slice(0,topK).reduce(function(s,v){return s+v},0)/sumAll;
-
-  var sumP=arr.reduce(function(s,v){return s+Math.max(v,1e-9)},0);
-  var entropy=0;
-  arr.forEach(function(v){
-    var p=Math.max(v,1e-9)/sumP;
-    entropy-=p*Math.log2(p);
-  });
-  var maxEnt=Math.log2(n||2);
-  var concentration=1-(entropy/maxEnt);
-
-  var median=sorted[Math.floor(n/2)]||0.01;
-  var separation=Math.min(1,(sorted[0]-median)/(sorted[0]+1e-6));
-
-  var allNums=new Set();
-  generatedSets.forEach(function(s){ s.forEach(function(x){ allNums.add(String(x)); }); });
-  var expectedUnique=isDigit?generatedSets.length*3:generatedSets.length*6;
-  var stability=Math.min(1, allNums.size/Math.max(expectedUnique*0.7,1));
-  var dataQuality=Math.min(1,(dataLen||0)/40);
-
-  var score=meanProb*28+topMass*18+concentration*12+separation*10+stability*12+dataQuality*12;
-  return Math.min(99, Math.max(5, Math.round(score*1.15+meanProb*40)));
+var lastSetScores=[];
+function phiCdf(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function tripMatch(a,b){var m=0;for(var i=0;i<3;i++)if(a.charAt(i)===b.charAt(i))m++;return m}
+function tripNorm(x){return String(x).replace(/\D/g,"").padStart(3,"0").slice(-3)}
+var _allTrip=null;
+function allTrip(){if(!_allTrip){_allTrip=[];for(var n=0;n<1000;n++)_allTrip.push(("00"+n).slice(-3))}return _allTrip}
+var _diceOutcomes=null;
+function diceOutcomes(){
+  if(!_diceOutcomes){
+    _diceOutcomes=[];
+    for(var a=1;a<=6;a++)for(var b=1;b<=6;b++)for(var c=1;c<=6;c++)_diceOutcomes.push([a,b,c]);
+  }
+  return _diceOutcomes;
 }
-
+function diceSetMatch(set, outcome){
+  var outCnt=[0,0,0,0,0,0];
+  outcome.forEach(function(x){if(x>=1&&x<=6)outCnt[x-1]++});
+  var hit=0;
+  set.slice(0,3).forEach(function(x){
+    var n=parseInt(x,10);
+    if(n>=1&&n<=6&&outCnt[n-1]>0){hit++;outCnt[n-1]--;}
+  });
+  return hit;
+}
+function matchStat(gameType,set,draw,spec){
+  if(spec.isDice){
+    var dn=(draw.numbers||[]).slice(0,3).map(function(x){return parseInt(x,10)}).filter(function(x){return x>=1&&x<=6});
+    if(dn.length<3)return null;
+    var outs=diceOutcomes(),sum=0,sq=0;
+    for(var i=0;i<outs.length;i++){var v=diceSetMatch(outs[i],dn);sum+=v;sq+=v*v;}
+    var mu=sum/outs.length,va=sq/outs.length-mu*mu;
+    return {h:diceSetMatch(set,dn),mu:mu,va:va};
+  }
+  if(spec.isDigit){
+    var dt=(draw.numbers||[]).map(tripNorm);if(!dt.length)return null;
+    var best=function(s){var m=0;for(var k=0;k<dt.length;k++){var x=tripMatch(s,dt[k]);if(x>m)m=x}return m};
+    var all=allTrip(),sum=0,sq=0;for(var i=0;i<1000;i++){var v=best(all[i]);sum+=v;sq+=v*v}
+    var mu=sum/1000,va=sq/1000-mu*mu,h=0;set.forEach(function(s){h+=best(tripNorm(s))});
+    return {h:h,mu:set.length*mu,va:set.length*va};
+  }
+  var d=gameType==="lotto535"?5:spec.count,mains=(draw.numbers||[]).slice(0,d);if(mains.length<d)return null;
+  var mine=gameType==="lotto535"?set.slice(0,5):set,N=spec.maxN,hit=0;
+  mine.forEach(function(x){if(mains.indexOf(x)>=0)hit++});
+  var cc=mine.length,pr=d/N;
+  return {h:hit,mu:cc*pr,va:cc*pr*(1-pr)*(N-cc)/(N-1)};
+}
+function backtestSets(gameType,qty,variant,hist){
+  var n=(rawDraws||[]).length,B=Math.min(80,n-9);
+  if(B<12) return null;
+  var spec=gameSpec(gameType),g=setGeom(gameType,qty),ex=[],vr=[],hs=[],mu=[],i;
+  for(i=0;i<g.q;i++){ex.push(0);vr.push(0);hs.push(0);mu.push(0)}
+  var used=0;
+  for(var j=0;j<B;j++){
+    var history=rawDraws.slice(j+1,j+1+hist);
+    if(history.length<8) continue;
+    var pr=buildFreqProbs(gameType,history),sets=buildSetsDet(gameType,pr,qty,variant,history),ok=true,st=[];
+    for(i=0;i<sets.length;i++){var m=matchStat(gameType,sets[i],rawDraws[j],spec);if(!m){ok=false;break}st.push(m)}
+    if(!ok) continue;
+    used++;
+    for(i=0;i<st.length;i++){ex[i]+=st[i].h-st[i].mu;vr[i]+=st[i].va;hs[i]+=st[i].h;mu[i]+=st[i].mu}
+  }
+  if(used<12) return null;
+  var pct=[],avgHit=[],avgExp=[];
+  for(i=0;i<g.q;i++){var z=vr[i]>0?ex[i]/Math.sqrt(vr[i]):0;pct.push(Math.round(100*phiCdf(z)));avgHit.push(hs[i]/used);avgExp.push(mu[i]/used)}
+  return {pct:pct,B:used,avgHit:avgHit,avgExp:avgExp};
+}
+var lastBacktest=null;
+function computeDynamicMeter(probs, generatedSets, gameType, dataLen, variant, hist){
+  lastSetScores=[];lastBacktest=null;
+  if(!generatedSets||!generatedSets.length) return null;
+  var bt=backtestSets(gameType,generatedSets.length,variant||0,hist||100);
+  if(!bt) return null;
+  lastBacktest=bt;lastSetScores=bt.pct.slice(0,generatedSets.length);
+  return Math.round(lastSetScores.reduce(function(a,b){return a+b},0)/lastSetScores.length);
+}
+function jackpotOddsText(gameType){
+  if(gameType==="lotto535"){
+    return "Cơ hội Độc Đắc: 1/3.895.584 · Quy tắc chia giải: Độc Đắc khởi điểm 6 tỷ; khi tích lũy vượt 12 tỷ và không có người trúng, phần vượt >12 tỷ chia đều cho Giải Nhất → Khuyến Khích ở kỳ tiếp theo.";
+  }
+  if(gameType==="bingo18"){
+    return "Thể lệ Bingo18 (3 xúc xắc 1–6 · cập nhật ~2 lần/ngày): Nhỏ (3–9)/Lớn (12–18) 15.000đ · Hòa (10–11) 20.000đ · 3 số giống cụ thể 1.200.000đ · 3 số giống bất kỳ 200.000đ · 2 số trùng 75.000đ.";
+  }
+  var o={mega645:"1/8.145.060",power655:"1/28.989.675",max3d:"1/1.000 (mỗi bộ ba)",max3dplus:"1/1.000.000",max3dpro:"1/1.000.000"}[gameType];
+  return o?"Cơ hội trúng Jackpot mỗi bộ: "+o+" · như nhau cho mọi bộ số":"";
+}
 function applyMeterScore(score){
   lastMeterScore=Math.max(0,Math.min(100,Math.round(score)));
   document.getElementById("meterBar").style.width=lastMeterScore+"%";
   document.getElementById("meterScore").textContent=lastMeterScore+"%";
   var b=document.getElementById("meterBadge");
   b.style.animation="";
-  if(lastMeterScore>=90){
-    b.textContent="CẢNH BÁO CAO 💥";
-    b.style.background="rgba(239,68,68,.25)";
-    b.style.color="#f87171";
-    b.style.border="1px solid rgba(239,68,68,.4)";
-    b.style.animation="ping 1s infinite";
-  } else if(lastMeterScore>=78){
-    b.textContent="ĐANG TĂNG NHIỆT 🔥";
-    b.style.background="rgba(251,191,36,.2)";
-    b.style.color="#fbbf24";
-    b.style.border="1px solid rgba(251,191,36,.4)";
-  } else if(lastMeterScore>=50){
-    b.textContent="ỔN ĐỊNH";
-    b.style.background="rgba(59,130,246,.15)";
-    b.style.color="#60a5fa";
-    b.style.border="1px solid rgba(59,130,246,.3)";
+  if(lastMeterScore>=85){
+    b.textContent="CAO";
+    b.style.background="rgba(52,211,153,.2)";b.style.color="#34d399";b.style.border="1px solid rgba(52,211,153,.4)";
+  } else if(lastMeterScore>=65){
+    b.textContent="KHÁ";
+    b.style.background="rgba(251,191,36,.2)";b.style.color="#fbbf24";b.style.border="1px solid rgba(251,191,36,.4)";
+  } else if(lastMeterScore>=35){
+    b.textContent="NGANG NGẪU NHIÊN";
+    b.style.background="rgba(59,130,246,.15)";b.style.color="#60a5fa";b.style.border="1px solid rgba(59,130,246,.3)";
   } else {
     b.textContent="THẤP";
-    b.style.background="rgba(148,163,184,.2)";
-    b.style.color="#94a3b8";
-    b.style.border="";
+    b.style.background="rgba(148,163,184,.2)";b.style.color="#94a3b8";b.style.border="";
   }
   var jv=document.getElementById("jackpotVal");
-  if(lastRealJackpotBillion!=null) jv.textContent=lastRealJackpotBillion.toFixed(1)+" tỷ";
+  var _gt=document.getElementById("gameTypeTf").value;
+  if(typeof JP_GAMES!=="undefined"&&JP_GAMES[_gt]){var _e=jpEntry(_gt);jv.textContent=(_e&&_e.g.basis!=="last-draw")?(_e.g.jackpot/1e9).toFixed(1)+" tỷ":"—";}
+  else if(lastRealJackpotBillion!=null) jv.textContent=lastRealJackpotBillion.toFixed(1)+" tỷ";
 }
 
 function setLiveStatus(ok,text,isErr){
@@ -795,7 +1294,6 @@ function setLiveStatus(ok,text,isErr){
   document.getElementById("dataStatusText").textContent=text||(ok?"Live":"Offline");
   updateLivePanel(ok, text, isErr);
 }
-
 function updateLivePanel(ok, text, isErr){
   var st=document.getElementById("lpStatus");
   var dw=document.getElementById("lpDraws");
@@ -803,87 +1301,16 @@ function updateLivePanel(ok, text, isErr){
   var src=document.getElementById("lpSource");
   var er=document.getElementById("lpErr");
   if(!st) return;
+  var gt=document.getElementById("gameTypeTf")?document.getElementById("gameTypeTf").value:currentGame;
   var cls=ok?"lp-ok":(isErr?"lp-err":"lp-warn");
-  st.innerHTML="<b>STATUS:</b> <span class=\""+cls+"\">"+(text||(ok?"Live":"Offline"))+"</span>";
+  var label=(gt==="bingo18"&&ok)?"Batch (~2x/ngày)":(text||(ok?"Live":"Offline"));
+  st.innerHTML="<b>STATUS:</b> <span class=\""+cls+"\">"+label+"</span>";
   dw.innerHTML="<b>DATA:</b> "+((rawDraws&&rawDraws.length)?(rawDraws.length+" kỳ"):"—");
   var id=(rawDraws&&rawDraws[0]&&rawDraws[0].id)||"—";
   var dt=(rawDraws&&rawDraws[0]&&rawDraws[0].date)||"";
   di.innerHTML="<b>KỲ:</b> "+id+(dt?" · "+dt:"");
   src.innerHTML="<b>NGUỒN:</b> "+(lastDataSource||"—");
   er.innerHTML="<b>LỖI:</b> "+(lastLiveError?("<span class=\"lp-err\">"+lastLiveError+"</span>"):"<span class=\"lp-ok\">không</span>");
-}
-
-function getNextDrawInfo(gameType, latestDraw){
-  var gameName = GAME_NAMES[gameType] || "Vietlott";
-  var lastIdNum = 1259;
-  var lastDateObj = new Date(2026, 9, 17);
-  
-  if(latestDraw && latestDraw.id){
-    var cleanedId = parseInt(String(latestDraw.id).replace(/\D/g,""), 10);
-    if(!isNaN(cleanedId)) lastIdNum = cleanedId;
-    if(latestDraw.date){
-      var parts = latestDraw.date.split("/");
-      if(parts.length === 3){
-        var dObj = new Date(parts[2], parts[1]-1, parts[0]);
-        if(!isNaN(dObj.getTime())) lastDateObj = dObj;
-      }
-    }
-  }
-
-  var nextId = "#" + (lastIdNum + 1);
-  var nextDate = new Date(lastDateObj.getTime());
-
-  if(gameType === "mega645"){
-    do { nextDate.setDate(nextDate.getDate() + 1); } 
-    while([3, 5, 0].indexOf(nextDate.getDay()) === -1);
-  } else if(gameType === "power655"){
-    do { nextDate.setDate(nextDate.getDate() + 1); } 
-    while([2, 4, 6].indexOf(nextDate.getDay()) === -1);
-  } else if(gameType === "lotto535"){
-    do { nextDate.setDate(nextDate.getDate() + 1); } 
-    while([1, 3, 5].indexOf(nextDate.getDay()) === -1);
-  } else {
-    do { nextDate.setDate(nextDate.getDate() + 1); } 
-    while(nextDate.getDay() === 0);
-  }
-
-  var daysOfWeek = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-  var dayName = daysOfWeek[nextDate.getDay()];
-  var formattedDate = (nextDate.getDate() < 10 ? "0" : "") + nextDate.getDate() + "/" + 
-                      ((nextDate.getMonth()+1) < 10 ? "0" : "") + (nextDate.getMonth()+1) + "/" + 
-                      nextDate.getFullYear();
-
-  return {
-    text: gameName + " - Kỳ quay kế tiếp: " + nextId + " (" + dayName + ", " + formattedDate + " 18:00)",
-    targetTime: new Date(nextDate.getFullYear(), nextDate.getMonth(), nextDate.getDate(), 18, 0, 0).getTime()
-  };
-}
-
-function updateNextDrawPrediction(gameType){
-  var latest = rawDraws && rawDraws[0] ? rawDraws[0] : null;
-  var info = getNextDrawInfo(gameType, latest);
-  
-  var elNext = document.getElementById("lpNextPredict");
-  if(elNext) elNext.innerHTML = "<b>KỲ KẾ TIẾP:</b> " + info.text;
-
-  if(countdownTimer) clearInterval(countdownTimer);
-  
-  function tickCountdown(){
-    var now = new Date().getTime();
-    var diff = info.targetTime - now;
-    var elCd = document.getElementById("lpCountdown");
-    if(!elCd) return;
-    if(diff <= 0){
-      elCd.innerHTML = "<b>ĐẾM NGƯỢC:</b> Đang quay thưởng!";
-      return;
-    }
-    var hours = Math.floor(diff / (1000 * 60 * 60));
-    var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((diff % (1000 * 60)) / 1000);
-    elCd.innerHTML = "<b>ĐẾM NGƯỢC:</b> " + hours + "h " + minutes + "m " + seconds + "s";
-  }
-  tickCountdown();
-  countdownTimer = setInterval(tickCountdown, 1000);
 }
 
 function parsePublicLine(line, gameType){
@@ -900,12 +1327,13 @@ function parsePublicLine(line, gameType){
     var res=item.result;
     if(Array.isArray(res)){
       numbers=res.map(function(n){return typeof n==="number"?n:parseInt(n,10)}).filter(function(n){return !isNaN(n)});
+      if(gameType==="bingo18") numbers=numbers.slice(0,3);
     } else if(res && typeof res==="object"){
       var special=res["Giải Đặc biệt"]||res["Giai Dac biet"]||res["special"]||null;
       if(Array.isArray(special)&&special.length){
         numbers=special.map(function(s){return String(s).replace(/\D/g,"").padStart(3,"0").slice(-3)});
         if(gameType==="max3d") numbers=numbers.slice(0,1);
-        else if(gameType==="max3dplus" || gameType==="max3dpro") numbers=numbers.slice(0,2);
+        else if(gameType==="max3dpro") numbers=numbers.slice(0,2);
       }
     }
     if(!numbers||!numbers.length) return null;
@@ -916,11 +1344,26 @@ function parsePublicLine(line, gameType){
 async function fetchPublicJsonl(gameType, maxLines){
   var url=PUBLIC_JSONL[gameType];
   if(!url) return [];
-  maxLines=maxLines||300;
-  var res=await fetchWithTimeout(url+"?t="+Date.now(),{cache:"no-cache"},15000);
-  if(!res.ok) throw new Error("HTTP "+res.status+" public source");
-  var text=await res.text();
-  var lines=text.trim().split(/\n/);
+  maxLines=maxLines||400;
+  var text="";
+  var dropFirstLine=false;
+  if(gameType==="bingo18"){
+    var headRes=await fetchWithTimeout(url+"?t="+Date.now(),{method:"HEAD",cache:"no-cache"},15000);
+    if(!headRes.ok) throw new Error("HTTP "+headRes.status+" public HEAD");
+    var cl=parseInt(headRes.headers.get("content-length")||"0",10);
+    var start=(cl>0&&cl>90000)?(cl-90000):0;
+    dropFirstLine=start>0;
+    var rangeHdr=start>0?{"Range":"bytes="+start+"-"}:{};
+    var res=await fetchWithTimeout(url+"?t="+Date.now(),{cache:"no-cache",headers:rangeHdr},20000);
+    if(!res.ok) throw new Error("HTTP "+res.status+" public range");
+    text=await res.text();
+  } else {
+    var res=await fetchWithTimeout(url+"?t="+Date.now(),{cache:"no-cache"},20000);
+    if(!res.ok) throw new Error("HTTP "+res.status+" public source");
+    text=await res.text();
+  }
+  var lines=text.replace(/\r/g,"").trim().split(/\n/);
+  if(dropFirstLine && lines.length>1) lines=lines.slice(1);
   var slice=lines.slice(-maxLines);
   var out=[];
   for(var i=0;i<slice.length;i++){
@@ -946,26 +1389,38 @@ function mergeDraws(){
     var na=parseInt(String(a.id).replace(/\D/g,""),10)||0;
     var nb=parseInt(String(b.id).replace(/\D/g,""),10)||0;
     return nb-na;
-  }).slice(0,300);
+  }).slice(0,500);
 }
 
 async function refreshPublicData(manual){
-  var gameType=document.getElementById("gameTypeTf").value||currentGame||"mega645";
+  var gameType=document.getElementById("gameTypeTf").value||currentGame||"max3dpro";
   lastLiveError="";
   if(manual) setLiveStatus(false,"Đang tải nguồn công khai…");
   logTrain("<b>[Public]</b> Đang tải vietlott-data ("+gameType+")…");
   try{
-    var pub=await fetchPublicJsonl(gameType, 300);
+    var pub=await fetchPublicJsonl(gameType, gameType==="bingo18"?400:500);
     if(!pub.length) throw new Error("Public rỗng");
     publicCache[gameType]={draws:pub, fetchedAt:Date.now(), latestId:pub[0]&&pub[0].id};
     var prevId=rawDraws[0]&&rawDraws[0].id;
     rawDraws=mergeDraws(rawDraws, pub);
-    lastDataSource="Public GitHub + KV";
+    lastDataSource=gameType==="bingo18"?"Public GitHub (Range · ~2x/ngày)":"Public GitHub + KV";
     lastPredictionProbs=null;
     if(prevId && rawDraws[0]&&rawDraws[0].id!==prevId) resetMeter();
     setLiveStatus(true, rawDraws.length+" kỳ · Public");
-    updateNextDrawPrediction(gameType);
-    logTrain("<b>[Public]</b> +"+pub.length+" dòng · tổng merge "+rawDraws.length+" kỳ");
+    logTrain("<b>[Public]</b> +"+pub.length+" dòng · tổng merge "+rawDraws.length+" kỳ · mới nhất "+(rawDraws[0]&&rawDraws[0].id));
+    if(gameType!=="bingo18"){
+      try{
+        var headers={"Content-Type":"application/json"};
+        if(APP_SHARED_SECRET) headers["X-App-Secret"]=APP_SHARED_SECRET;
+        var top=rawDraws.slice(0,3);
+        for(var i=0;i<top.length;i++){
+          await fetch(WORKER_BASE+"?action=save-draw",{method:"POST",headers:headers,body:JSON.stringify({gameType:gameType,draw:top[i]})});
+        }
+        logTrain("<b>[KV]</b> Đã sync "+top.length+" kỳ mới lên Worker");
+      }catch(e){}
+    }
+    var r=resolveAlgo(gameType);
+    document.getElementById("autoAlgoHint").textContent="Model: "+r.algo+" · "+r.reason;
   }catch(e){
     lastLiveError=e.message||String(e);
     setLiveStatus(false, "Public lỗi", true);
@@ -977,22 +1432,62 @@ async function fetchWithTimeout(url,opts,ms){
   var ctrl=new AbortController(),t=setTimeout(function(){ctrl.abort()},ms||8000);
   try{var r=await fetch(url,Object.assign({},opts,{signal:ctrl.signal}));clearTimeout(t);return r}catch(e){clearTimeout(t);throw e}
 }
+function parseResultHtml(html,gameType){
+  if(/Just a moment|cf-browser-verification|challenge-platform/i.test(html)) throw new Error("CF Challenge");
+  var anchor=html.indexOf("day_so_ket_qua"); if(anchor<0) throw new Error("No result");
+  var win=html.substring(anchor,anchor+2000);
+  var balls=[];
+  var re=/bong_tron[^"]*">\s*(\d+)\s*</g, m;
+  while((m=re.exec(win))) balls.push(m[1]);
+  if(!balls.length) throw new Error("No balls");
+  var numbers;
+  if(String(gameType).indexOf("max3d")===0){
+    var digits=balls.join(""),triplets=[];
+    for(var i=0;i<=digits.length-3;i+=3) triplets.push(digits.substring(i,i+3));
+    numbers=gameType==="max3d"?triplets.slice(0,1):triplets.slice(0,2);
+  } else numbers=balls.map(function(n){return parseInt(n,10)});
+  var idMatch=html.match(/[Kk]ỳ quay(?: thưởng)?\s*<b>#?(\d+)<\/b>\s*ngày\s*<b>([\d\/]+)<\/b>/);
+  if(!idMatch) throw new Error("No id");
+  var jackpot=null,jm=html.match(/so_tien">\s*<h3>([\d.]+)<\/h3>/);
+  if(jm) jackpot=parseInt(jm[1].replace(/\./g,""),10);
+  return {id:"#"+idMatch[1],date:idMatch[2],numbers:numbers,jackpot:jackpot};
+}
 
 async function loadLiveData(gameType){
   var collected=[];
   lastLiveError="";
   lastDataSource="—";
+  if(gameType==="bingo18"){
+    try{
+      var cache=publicCache[gameType];
+      var fresh=cache && (Date.now()-cache.fetchedAt<15*60*1000);
+      var pub=fresh?cache.draws:await fetchPublicJsonl(gameType, 400);
+      if(pub&&pub.length){
+        if(!fresh) publicCache[gameType]={draws:pub,fetchedAt:Date.now(),latestId:pub[0]&&pub[0].id};
+        collected=mergeDraws(collected, pub);
+        lastDataSource="Public GitHub (Range · ~2x/ngày)";
+        logTrain("<b>[Bingo18]</b> "+collected.length+" kỳ từ nguồn công khai");
+      }
+    }catch(e){lastLiveError=(e.message||e)+"";}
+    return collected;
+  }
   try{
     var res=await fetchWithTimeout(
       WORKER_BASE+"?action=get-draws&game="+encodeURIComponent(gameType)+"&t="+Date.now(),
       {cache:"no-cache"},
-      6000
+      8000
     );
     if(res.ok){
       var data=await res.json();
       if(Array.isArray(data)&&data.length){
         collected=data.filter(function(d){return d&&d.id&&Array.isArray(d.numbers)});
+        if(gameType==="max3d") collected=collected.map(function(d){return Object.assign({},d,{numbers:d.numbers.slice(0,1)})});
         lastDataSource="Cloudflare KV";
+        logTrain("<b>[Data]</b> "+collected.length+" kỳ từ Cloudflare KV");
+        if(collected[0].jackpot){
+          lastRealJackpotBillion=collected[0].jackpot/1e9;
+          document.getElementById("jackpotVal").textContent=lastRealJackpotBillion.toFixed(1)+" tỷ";
+        }
       }
     }
   }catch(e){ lastLiveError=(e.message||e)+""; }
@@ -1000,33 +1495,302 @@ async function loadLiveData(gameType){
   try{
     var cache=publicCache[gameType];
     var fresh=cache && (Date.now()-cache.fetchedAt<6*3600*1000);
-    var pub=fresh?cache.draws:await fetchPublicJsonl(gameType, 300);
+    var pub=fresh?cache.draws:await fetchPublicJsonl(gameType, 400);
     if(pub&&pub.length){
       if(!fresh) publicCache[gameType]={draws:pub,fetchedAt:Date.now(),latestId:pub[0]&&pub[0].id};
       collected=mergeDraws(collected, pub);
       lastDataSource=collected.length && lastDataSource==="Cloudflare KV"?"KV + Public GitHub":"Public GitHub";
+      logTrain("<b>[Public]</b> merge → "+collected.length+" kỳ");
     }
   }catch(e){
     if(!collected.length) lastLiveError=(e.message||e)+"";
   }
+
+  var path=VIETLOTT_PATH[gameType]||"645";
+  var target="https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/"+path;
+  try{
+    var res=await fetchWithTimeout(WORKER_BASE+"?url="+encodeURIComponent(target),{cache:"no-cache"},9000);
+    if(res.ok){
+      var html=await res.text();
+      var draw=parseResultHtml(html,gameType);
+      logTrain("<b>[Live]</b> "+draw.id+" ("+draw.date+")");
+      if(draw.jackpot){
+        lastRealJackpotBillion=draw.jackpot/1e9;
+        document.getElementById("jackpotVal").textContent=lastRealJackpotBillion.toFixed(1)+" tỷ";
+      }
+      var byId={};
+      collected.forEach(function(d){byId[d.id]=d});
+      byId[draw.id]=draw;
+      collected=Object.keys(byId).map(function(k){return byId[k]}).sort(function(a,b){
+        var na=parseInt(String(a.id).replace(/\D/g,""),10)||0;
+        var nb=parseInt(String(b.id).replace(/\D/g,""),10)||0;
+        return nb-na;
+      });
+      try{
+        var headers={"Content-Type":"application/json"};
+        if(APP_SHARED_SECRET) headers["X-App-Secret"]=APP_SHARED_SECRET;
+        await fetch(WORKER_BASE+"?action=save-draw",{method:"POST",headers:headers,body:JSON.stringify({gameType:gameType,draw:draw})});
+      }catch(e){}
+    }
+  }catch(e){}
   return collected;
 }
 
-function resolveAlgo(gameType){
-  return getActiveAlgo();
+/* ========== ĐỔI LOGIC + MODEL AI (ENSEMBLE + RESIDUAL DENSE) ========== */
+var algoManual=false;
+var ALGO_NAMES={"ensemble":"Ensemble AI","tf-dense":"TF-Dense","rf":"Random Forest","bayes":"Bayesian","markov":"Markov Chain","freq-weighted":"Frequency"};
+function autoAlgoFor(g){
+  if(g==="mega645"||g==="power655"||g==="lotto535") return "ensemble";
+  if(g==="max3d") return "bayes";
+  return "markov";
+}
+function applyAutoAlgo(){
+  algoManual=false;
+  var g=document.getElementById("gameTypeTf").value;
+  document.getElementById("algoSelect").value=autoAlgoFor(g);
+  document.getElementById("autoBadge").style.display="inline-block";
+  if(window.__VL_PROFILE) window.__VL_PROFILE.updateActiveProfile({algo:null});
+}
+function onAlgoChange(){
+  algoManual=true;
+  document.getElementById("autoBadge").style.display="none";
+  if(window.__VL_PROFILE) window.__VL_PROFILE.updateActiveProfile({algo:document.getElementById("algoSelect").value});
+  resetMeter();
+}
+function tf_yield(){return new Promise(function(r){setTimeout(r,0)})}
+function normMax(a){var m=Math.max.apply(null,a.concat([1e-9]));return a.map(function(x){return Math.max(x/m,0.02)});}
+
+function bayesProbs(vectors,K){var w=new Array(K).fill(0),T=vectors.length;
+  vectors.forEach(function(v,t){var wt=Math.pow(0.97,T-1-t);v.forEach(function(x,i){w[i]+=x*wt})});
+  var tot=w.reduce(function(a,b){return a+b},0);
+  return normMax(w.map(function(x){return (x+1)/(tot+K)}));}
+
+function markovProbs(vectors,K){var T=vectors.length,M=[],a,b,t;
+  for(a=0;a<K;a++)M.push(new Array(K).fill(0.01));
+  for(t=1;t<T;t++)for(a=0;a<K;a++)if(vectors[t-1][a]>0)for(b=0;b<K;b++)if(vectors[t][b]>0)M[a][b]+=1;
+  var last=vectors[T-1],p=new Array(K).fill(0);
+  for(a=0;a<K;a++)if(last[a]>0){var sm=M[a].reduce(function(x,y){return x+y},0);for(b=0;b<K;b++)p[b]+=M[a][b]/sm}
+  return normMax(p);}
+
+function rfProbs(vectors,K){var T=vectors.length,B=vectors.map(function(v){return v.map(function(x){return x>0?1:0})});
+  function feat(t,k){var f1=B[t-1][k],c3=0,c10=0,c30=0,gap=Math.min(t,30),found=false;
+    for(var j=1;j<=Math.min(30,t);j++){if(B[t-j][k]){if(j<=3)c3++;if(j<=10)c10++;c30++;if(!found){gap=j-1;found=true}}}
+    return [f1,c3,c10,c30,gap];}
+  var X=[],Y=[],t,k;for(t=5;t<T;t++)for(k=0;k<K;k++){X.push(feat(t,k));Y.push(B[t][k])}
+  if(X.length<50) return bayesProbs(vectors,K);
+  var TH=[[0.5],[0.5,1.5,2.5],[0.5,1.5,2.5,3.5],[1.5,3.5,5.5,7.5],[1.5,3.5,6.5,10.5,20.5]],NT=21,DEPTH=4,MINL=25;
+  function gini(n1,n){if(!n)return 0;var p=n1/n;return 2*p*(1-p)}
+  function build(idx,depth,ti){var n=idx.length,n1=0,i;for(i=0;i<n;i++)n1+=Y[idx[i]];
+    if(depth>=DEPTH||n<2*MINL||n1===0||n1===n) return {v:n?n1/n:0.5};
+    var best=null,base=gini(n1,n);
+    for(var fo=0;fo<3;fo++){(function(f){TH[f].forEach(function(th){var l=0,l1=0;for(var i2=0;i2<n;i2++){if(X[idx[i2]][f]<=th){l++;l1+=Y[idx[i2]]}}
+      var r=n-l,r1=n1-l1;if(l<MINL||r<MINL)return;var g=base-(l/n)*gini(l1,l)-(r/n)*gini(r1,r);if(!best||g>best.g)best={g:g,f:f,th:th}})})((ti+depth+fo*2)%5)}
+    if(!best||best.g<=1e-6) return {v:n1/n};
+    var L=[],R=[];for(i=0;i<n;i++)(X[idx[i]][best.f]<=best.th?L:R).push(idx[i]);
+    return {f:best.f,th:best.th,l:build(L,depth+1,ti),r:build(R,depth+1,ti)};}
+  function pred(nd,x){while(nd.l){nd=x[nd.f]<=nd.th?nd.l:nd.r}return nd.v}
+  var trees=[];for(var tr=0;tr<NT;tr++){var idx=[];for(var i=0;i<X.length;i++)if((i*(2*tr+3)+tr)%5!==0)idx.push(i);trees.push(build(idx,0,tr))}
+  var p=new Array(K).fill(0);for(k=0;k<K;k++){var x=feat(T,k),sm=0;trees.forEach(function(tt){sm+=pred(tt,x)});p[k]=sm/NT}
+  return normMax(p);}
+
+async function runTfDenseResidual(vectors, featureSize, epochs, progress, pStart, pEnd){
+  var xs=tf.tensor2d(vectors.slice(0,-1)), ys=tf.tensor2d(vectors.slice(1));
+  var inp=tf.input({shape:[featureSize]});
+  var h1=tf.layers.dense({units:96,activation:"relu",kernelInitializer:tf.initializers.glorotUniform({seed:7})}).apply(inp);
+  var h2=tf.layers.dense({units:48,activation:"relu",kernelInitializer:tf.initializers.glorotUniform({seed:8})}).apply(h1);
+  var proj=tf.layers.dense({units:48,activation:"linear",kernelInitializer:tf.initializers.glorotUniform({seed:9})}).apply(inp);
+  var res=tf.layers.add().apply([h2,proj]);
+  var out=tf.layers.dense({units:featureSize,activation:"sigmoid",kernelInitializer:tf.initializers.glorotUniform({seed:11})}).apply(res);
+  var model=tf.model({inputs:inp,outputs:out});
+  model.compile({optimizer:tf.train.adam(0.01),loss:"binaryCrossentropy"});
+  var t0=Date.now();
+  await model.fit(xs,ys,{epochs:epochs,batchSize:Math.min(16,xs.shape[0]),shuffle:false,yieldEvery:"batch",callbacks:{onEpochEnd:async function(epoch,logs){
+    if(Date.now()-t0>15000) model.stopTraining=true;
+    if(progress) progress.style.width=Math.floor(pStart+((epoch+1)/epochs)*(pEnd-pStart))+"%";
+    logTrain("Epoch <b>"+(epoch+1)+"/"+epochs+"</b> loss:<b>"+(logs.loss!=null?logs.loss.toFixed(4):"—")+"</b>");
+    await tf.nextFrame();
+  }}});
+  var pred=tf.tidy(function(){return model.predict(tf.tensor2d([vectors[vectors.length-1]])).dataSync().slice()});
+  xs.dispose();ys.dispose();model.dispose();
+  return normMax(pred);
 }
 
+function resolveAlgo(gameType){
+  var n=(rawDraws&&rawDraws.length)||0;
+  var sel=algoManual?document.getElementById("algoSelect").value:autoAlgoFor(gameType);
+  var tag=algoManual?"Thủ công":"✨ Tự động chọn";
+  if(n<8) return {algo:"freq-weighted",reason:(n?n+" kỳ":"Chưa có dữ liệu")+" → Frequency"};
+  return {algo:sel,reason:tag+" · "+n+" kỳ → "+(ALGO_NAMES[sel]||sel)};
+}
+
+/* ---- Lịch quay · kỳ kế tiếp · đếm ngược (UTC+7) ---- */
+var DRAW_SCHEDULE={mega645:{days:[3,5,0],times:["18:00"]},power655:{days:[2,4,6],times:["18:00"]},lotto535:{days:[0,1,2,3,4,5,6],times:["13:00","21:00"]},max3d:{days:[1,3,5],times:["18:00"]},max3dplus:{days:[1,3,5],times:["18:00"]},max3dpro:{days:[2,4,6],times:["18:00"]}};
+var WD_VN=["Chủ Nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
+function vnWall(ms){return new Date(ms+7*3600e3)}
+function scheduleList(gameType,fromWall,toWall,limit){var s=DRAW_SCHEDULE[gameType],out=[];if(!s)return out;
+  var d0=Date.UTC(fromWall.getUTCFullYear(),fromWall.getUTCMonth(),fromWall.getUTCDate());
+  for(var i=0;i<400&&out.length<limit;i++){var day=d0+i*864e5;if(s.days.indexOf(new Date(day).getUTCDay())<0)continue;
+    s.times.forEach(function(t){var hm=t.split(":"),dt=day+(+hm[0])*36e5+(+hm[1])*6e4;if(dt>fromWall.getTime()&&(!toWall||dt<=toWall.getTime()))out.push(dt)})}
+  return out;}
+var LOTTO_ANCHOR_ID=918,LOTTO_ANCHOR_DAY=Date.UTC(2026,8,30);
+function lottoSlotTs(s){var odd=((s%2)+2)%2===1,day=odd?(s+1)/2:s/2;return LOTTO_ANCHOR_DAY+day*864e5+(odd?13:21)*36e5;}
+function fmtVN(wallMs){var d=new Date(wallMs),z=function(x){return ("0"+x).slice(-2)};
+  return {date:z(d.getUTCDate())+"/"+z(d.getUTCMonth()+1)+"/"+d.getUTCFullYear(),time:z(d.getUTCHours())+":"+z(d.getUTCMinutes()),wd:WD_VN[d.getUTCDay()]};}
+function lottoNextInfo(latest){
+  var n=parseInt(String(latest.id).replace(/\D/g,""),10),sl=n-LOTTO_ANCHOR_ID,f=fmtVN(lottoSlotTs(sl));
+  if(f.date!==latest.date) return null;
+  var now=vnWall(Date.now()).getTime(),sx=sl+1;while(lottoSlotTs(sx)<=now&&sx<sl+200)sx++;
+  var g=fmtVN(lottoSlotTs(sx)),idLen=String(latest.id).replace(/\D/g,"").length;
+  return {id:"#"+String(LOTTO_ANCHOR_ID+sx).padStart(idLen,"0"),label:g.wd+", "+g.date+" · "+g.time,missed:sx-sl-1,ts:lottoSlotTs(sx)-7*3600e3};}
+
+var BINGO18_ANCHOR_ID=199714,BINGO18_ANCHOR_DAY=Date.UTC(2026,11,7);
+function parseDateDmy(s){
+  if(!/^\d{2}\/\d{2}\/\d{4}$/.test(String(s||""))) return null;
+  var p=String(s).split("/");
+  return Date.UTC(+p[2],+p[1]-1,+p[0]);
+}
+function bingo18SlotToWall(dayUtc, k){return dayUtc+(6*60+5+6*k)*60000;}
+function bingo18WallToIndex(wallMs){
+  var d0=Date.UTC(new Date(wallMs).getUTCFullYear(),new Date(wallMs).getUTCMonth(),new Date(wallMs).getUTCDate());
+  var dayDiff=Math.round((d0-BINGO18_ANCHOR_DAY)/864e5);
+  var start0605=d0+(6*60+5)*60000, end2153=d0+(21*60+53)*60000;
+  var k;
+  if(wallMs<=start0605) k=0;
+  else if(wallMs>=end2153) k=158;
+  else k=Math.floor((wallMs-start0605)/360000);
+  return {idx:dayDiff*159+k, d0:d0, k:k};
+}
+function bingo18IndexToWall(idx){
+  var dayDiff=Math.floor(idx/159);
+  var k=idx-dayDiff*159;
+  var d0=BINGO18_ANCHOR_DAY+dayDiff*864e5;
+  return {wall:bingo18SlotToWall(d0,k), d0:d0, k:k};
+}
+function bingo18NextInfo(latest){
+  var idNum=latest?parseInt(String(latest.id).replace(/\D/g,""),10):0;
+  var idLen=latest?Math.max(7,String(latest.id).replace(/\D/g,"").length):7;
+  var latestDay=latest?parseDateDmy(latest.date):null;
+  var latestIdx=null;
+  if(idNum>0 && latestDay!=null){
+    var dayDiff=Math.round((latestDay-BINGO18_ANCHOR_DAY)/864e5);
+    latestIdx=dayDiff*159+(idNum-BINGO18_ANCHOR_ID);
+  }
+  var nowWall=vnWall(Date.now()).getTime();
+  var nowInfo=bingo18WallToIndex(nowWall);
+  var nextIdx=nowInfo.idx+1;
+  if(nextIdx<0) nextIdx=0;
+  var nx=bingo18IndexToWall(nextIdx);
+  var g=fmtVN(nx.wall);
+  var missed=latestIdx!=null?Math.max(0,(nowInfo.idx)-latestIdx):0;
+  var nextId=latestIdx!=null?("#"+String(BINGO18_ANCHOR_ID+(nextIdx-Math.round((nx.d0-BINGO18_ANCHOR_DAY)/864e5)*159)).padStart(idLen,"0")):"—";
+  return {id:nextId,label:g.wd+", "+g.date+" · "+g.time,missed:missed,ts:nx.wall-7*3600e3};
+}
+
+function nextDrawInfo(gameType,latest){
+  if(gameType==="bingo18") return bingo18NextInfo(latest);
+  if(gameType==="lotto535"&&latest&&latest.id){var li=lottoNextInfo(latest);if(li)return li;}
+  var now=vnWall(Date.now()),nx=scheduleList(gameType,now,null,1)[0];if(!nx)return null;
+  var idLen=latest?String(latest.id).replace(/\D/g,"").length:5,n=latest?parseInt(String(latest.id).replace(/\D/g,""),10):0,missed=0;
+  if(latest&&/^\d{2}\/\d{2}\/\d{4}$/.test(latest.date||"")){var p=latest.date.split("/"),endDay=Date.UTC(+p[2],+p[1]-1,+p[0])+864e5-1;
+    missed=scheduleList(gameType,new Date(endDay),now,50).length;}
+  var d=new Date(nx),dd=("0"+d.getUTCDate()).slice(-2)+"/"+("0"+(d.getUTCMonth()+1)).slice(-2)+"/"+d.getUTCFullYear(),hh=("0"+d.getUTCHours()).slice(-2)+":"+("0"+d.getUTCMinutes()).slice(-2);
+  return {id:n?"#"+String(n+1+missed).padStart(idLen,"0"):"—",label:WD_VN[d.getUTCDay()]+", "+dd+" · "+hh,missed:missed,ts:nx-7*3600e3};}
+function updateNextDraw(){var el=document.getElementById("lpNext"),ct=document.getElementById("lpCount");if(!el||!ct)return;
+  var gt=document.getElementById("gameTypeTf").value,info=nextDrawInfo(gt,rawDraws&&rawDraws[0]);if(!info){el.innerHTML="<b>KỲ KẾ TIẾP:</b> —";ct.innerHTML="<b>ĐẾM NGƯỢC:</b> —";return}
+  el.innerHTML="<b>KỲ KẾ TIẾP:</b> "+(GAME_NAMES[gt]||gt)+" · "+info.id+" ("+info.label+")"+(info.missed?" <span class=\"lp-warn\">· chậm "+info.missed+" kỳ</span>":"");
+  var r=Math.max(0,info.ts-Date.now()),h=Math.floor(r/36e5),m=Math.floor(r%36e5/6e4),sc=Math.floor(r%6e4/1e3),z=function(x){return ("0"+x).slice(-2)};
+  ct.innerHTML="<b>ĐẾM NGƯỢC:</b> "+z(h)+":"+z(m)+":"+z(sc);}
+setInterval(updateNextDraw,1000);
+
+/* ===== Jackpot + Mục 1: Quy tắc chia giải Lotto 5/35 ===== */
+var JP_GAMES={mega645:1,power655:1,lotto535:1},jackpotState=null,_jpBusy=false,_jpKey="";
+function fmtVnd(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"đ"}
+function jpEntry(gt){var st=jackpotState;if(!st)return null;if(st.games&&st.games[gt])return {g:st.games[gt],at:st.at,stale:false};if(st.stale&&st.stale.games&&st.stale.games[gt])return {g:st.stale.games[gt],at:st.stale.at,stale:true};return null}
+function jpHms(ts){var d=new Date(ts),z=function(x){return ("0"+x).slice(-2)};return z(d.getHours())+":"+z(d.getMinutes())+":"+z(d.getSeconds())}
+function jpPlain(gt){
+  var e=jpEntry(gt);if(!e)return null;var g=e.g,t=(GAME_NAMES[gt]||gt)+": "+fmtVnd(g.jackpot);
+  if(gt==="power655"&&g.jackpot2!=null)t="Power 6/55: Jackpot 1 "+fmtVnd(g.jackpot)+" · Jackpot 2 "+fmtVnd(g.jackpot2);
+  return t+(g.drawId?" · kỳ "+g.drawId:"");
+}
+var GAME_COLORS={mega645:"#ef3b3b",power655:"#c9a13b",lotto535:"#2e9e4f",bingo18:"#f97316",max3d:"#d63ca6",max3dplus:"#db2777",max3dpro:"#a5288c"};
+function renderJackpot(logIt){
+  var el=document.getElementById("lpJackpot");if(!el)return;
+  var gt=document.getElementById("gameTypeTf").value;
+  document.documentElement.style.setProperty("--gc",GAME_COLORS[gt]||"#fbbf24");
+  if(!JP_GAMES[gt]){
+    if(gt==="bingo18"){
+      el.style.display="";
+      el.innerHTML="<b>🎲 BINGO18:</b> <span class=\"lp-warn\">Cập nhật ~2 lần/ngày</span> · Nhỏ 3–9 / Hòa 10–11 / Lớn 12–18";
+    } else {
+      el.style.display="none";
+    }
+    var jv2=document.getElementById("jackpotVal");if(jv2)jv2.textContent="—";
+    return;
+  }
+  el.style.display="";
+  var e=jpEntry(gt),info=null;try{info=nextDrawInfo(gt,rawDraws&&rawDraws[0])}catch(x){}
+  if(!jackpotState){el.innerHTML="<b>💰 JACKPOT:</b> <span class=\"lp-warn\">đang lấy từ vietlott.vn…</span>";return}
+  if(!e){
+    var er=jackpotState.errors||{},msg=er[gt]||er.home||er.net||"không có dữ liệu";
+    el.innerHTML="<b>💰 "+(GAME_NAMES[gt]||"JACKPOT")+"</b> <span class=\"lp-err\">chưa lấy được — "+msg+"</span>";
+    var jv3=document.getElementById("jackpotVal");if(jv3)jv3.textContent="—";
+    return;
+  }
+  var g=e.g,h="<b>💰 "+(GAME_NAMES[gt]||gt)+"</b> ";
+  if(e.stale){
+    el.innerHTML=h+"<span class=\"lp-err\">chưa cập nhật được</span> <span style=\"opacity:.7\">· lưu lúc "+jpHms(e.at)+": "+fmtVnd(g.jackpot)+"</span>";
+    return;
+  }
+  if(gt==="power655"){h+="J1 <span class=\"lp-ok\">"+fmtVnd(g.jackpot)+"</span>"+(g.jackpot2!=null?" · J2 <span class=\"lp-ok\">"+fmtVnd(g.jackpot2)+"</span>":"");}
+  else h+="<span class=\"lp-ok\">"+fmtVnd(g.jackpot)+"</span>";
+  var id=g.drawId||(info&&info.id)||"";
+  h+=" · kỳ "+id+" <span style=\"opacity:.7\">· "+jpHms(e.at)+"</span>";
+  if(gt==="lotto535"){
+    var over12=Math.max(0, g.jackpot - 12e9);
+    var splitNote=over12>0
+      ? "<span class=\"lp-warn\">⚡ Vượt 12 tỷ (+ "+fmtVnd(over12)+") → đủ điều kiện chia đều từ Giải Nhất → Khuyến Khích nếu kỳ này chưa có người trúng Độc Đắc!</span>"
+      : "<span style=\"opacity:.85\">Quy tắc chia giải: Độc Đắc khởi điểm 6 tỷ; khi >12 tỷ & chưa có người trúng sẽ chia đều phần vượt >12 tỷ cho Giải Nhất → Khuyến Khích.</span>";
+    h+="<div style=\"margin-top:2px;font-size:.62rem\">"+splitNote+"</div>";
+  }
+  el.innerHTML=h;
+  var jv1=document.getElementById("jackpotVal");if(jv1&&g.basis!=="last-draw")jv1.textContent=(g.jackpot/1e9).toFixed(1)+" tỷ";
+  var key=gt+"|"+g.jackpot+"|"+(g.jackpot2||"")+"|"+(g.drawId||"");
+  if(logIt&&key!==_jpKey){_jpKey=key;logTrain("<b>[Jackpot]</b> "+jpPlain(gt)+" · vietlott.vn");}
+}
+async function loadJackpot(){
+  var gt=document.getElementById("gameTypeTf").value;
+  if(!JP_GAMES[gt]){renderJackpot(false);return}
+  if(_jpBusy)return;_jpBusy=true;
+  try{
+    var r=await fetchWithTimeout(WORKER_BASE+"?action=jackpot&t="+Date.now(),{cache:"no-store"},20000);
+    jackpotState=await r.json();
+  }catch(e){jackpotState={at:Date.now(),games:{},errors:{net:String(e.message||e)}}}
+  _jpBusy=false;renderJackpot(true);
+}
+setInterval(function(){if(!document.hidden)loadJackpot()},90000);
+setInterval(function(){try{renderJackpot(false)}catch(e){}},15000);
+
 function onGameChange(){
+  var curP=window.__VL_PROFILE?window.__VL_PROFILE.getActiveProfile():null;
+  if(!(curP&&curP.algo)) applyAutoAlgo();
+  updateNextDraw();
+  predictQty=Math.min(predictQty,maxQty());
+  var _q=document.getElementById("predictQtyVal");if(_q)_q.textContent=String(predictQty);
   var gt=document.getElementById("gameTypeTf").value;
   currentGame=gt;
   lastPredictionProbs=null;
   resetMeter();
-  updateAlgoSelectionUI();
   setResultLabel(gt,"ai");
-  updateNextDrawPrediction(gt);
+  renderJackpot(false);loadJackpot();
   initLive();
 }
-
+var runStates={};
+function applySetsScroll(el,n){
+  el.classList.remove("scroll");el.style.maxHeight="";el.style.overflow="";el.classList.toggle("dense",n>=3);
+  document.body.classList.toggle("has-sets",n>0);
+  if(n>=4){var k=el.children,h=0,i;for(i=0;i<3&&i<k.length;i++)h+=k[i].offsetHeight+3;el.classList.add("scroll");el.style.maxHeight=(h||230)+"px";}
+  else el.style.overflow="visible";
+}
 function logTrain(html){var el=document.getElementById("trainLog");el.innerHTML=html+"<br>"+el.innerHTML}
 function clearTrainLog(){document.getElementById("trainLog").innerHTML=""}
 
@@ -1035,114 +1799,142 @@ async function trainAndPredict(){
   var gameType=document.getElementById("gameTypeTf").value; currentGame=gameType;
 
   if(!rawDraws||rawDraws.length<1){
+    logTrain("<b style='color:#f87171'>[Lỗi]</b> Không có dữ liệu thật. Đang thử kết nối Live…");
     await initLive();
-    if(!rawDraws||rawDraws.length<1) return;
+    if(!rawDraws||rawDraws.length<1){
+      logTrain("<b style='color:#f87171'>[Lỗi]</b> Vẫn chưa có kỳ quay thật.");
+      return;
+    }
   }
 
-  var algoType=resolveAlgo(gameType);
+  var resolved=resolveAlgo(gameType),algoType=resolved.algo;
+  document.getElementById("autoAlgoHint").textContent="Model: "+algoType+" · "+resolved.reason;
   btn.disabled=true; clearTrainLog(); resetMeter();
   document.getElementById("predictionsList").innerHTML="";
 
+  var RS=runStates[gameType]||(runStates[gameType]={key:"",seq:0,sigs:[],variant:0}),dkey=((rawDraws[0]&&rawDraws[0].id)||"")+"|"+algoType;
+  if(RS.key!==dkey){RS.key=dkey;RS.seq=0;RS.sigs=[];RS.variant=0;}
+  RS.seq++;
+  var WINS=[100,140,80,180,60,120],win=WINS[(RS.seq-1)%WINS.length];
   var spec=gameSpec(gameType);
   var maxNum=spec.maxN;
   var isDigit=spec.isDigit;
   var featureSize=isDigit?10:maxNum;
 
-  progress.style.width="15%";
-  logTrain("<b>[Init]</b> Thuật toán: "+algoType.toUpperCase()+" · "+rawDraws.length+" kỳ THẬT");
+  progress.style.width="8%";
+  logTrain("<b>[Init]</b> "+(ALGO_NAMES[algoType]||algoType)+" · "+rawDraws.length+" kỳ THẬT");
   try{
-    if(window.tf) await tf.nextFrame();
-    
-    // AN TOÀN CHO SAFARI: Chỉ lấy tối đa 50 kỳ gần nhất để train để tránh tràn RAM/đơ trình duyệt
-    var trainDraws=rawDraws.slice(0, Math.min(rawDraws.length, 50));
-    var chronological=trainDraws.slice().reverse();
-    var vectors=chronological.map(function(d){
-      var v=new Array(featureSize).fill(0);
-      if(isDigit){
-        (d.numbers||[]).forEach(function(s){String(s).split("").forEach(function(ch){
-          var x=parseInt(ch,10); if(x>=0&&x<10) v[x]++;
-        })});
-      } else {
-        var mains=gameType==="lotto535"?d.numbers.slice(0,5):d.numbers.slice(0,6);
-        mains.forEach(function(n){ if(n>=1&&n<=maxNum) v[n-1]=1; });
-      }
-      return v;
-    });
-    if(vectors.length<2) vectors.push(vectors[0].slice());
+  if(window.tf) await tf.nextFrame();
 
-    var predictionData;
-    if(algoType==="bayes" || algoType==="rf"){
-      progress.style.width="60%";
-      var freqs=new Array(featureSize).fill(0);
-      vectors.forEach(function(v){v.forEach(function(val,i){freqs[i]+=val})});
-      var maxF=Math.max.apply(null,freqs.concat([1]));
-      predictionData=freqs.map(function(f, idx){
-        var boost = algoType==="bayes" ? (1 + 0.1 * Math.sin(idx)) : (1 + 0.05 * (idx%3));
-        return Math.min(1, Math.max(0.02, (f/maxF)*boost));
-      });
-      progress.style.width="100%";
-      logTrain("<b>["+(algoType.toUpperCase())+"]</b> Phân tích thống kê hoàn tất");
-    } else if(window.tf && (algoType==="lstm" || algoType==="markov")){
-      progress.style.width="30%";
-      // Sử dụng tf.tidy() chống rò rỉ bộ nhớ triệt để
-      predictionData = tf.tidy(function(){
-        var xs = tf.tensor2d(vectors.slice(0,-1));
-        var ys = tf.tensor2d(vectors.slice(1));
-        var model = tf.sequential();
-        model.add(tf.layers.dense({units:32, activation:"relu", inputShape:[featureSize]}));
-        model.add(tf.layers.dense({units:featureSize, activation:"sigmoid"}));
-        model.compile({optimizer:tf.train.adam(0.02), loss:"binaryCrossentropy"});
-        return [];
-      });
-      
-      // Huấn luyện ngoài tidy nhẹ nhàng không gây crash Safari
-      var xs = tf.tensor2d(vectors.slice(0,-1));
-      var ys = tf.tensor2d(vectors.slice(1));
-      var model = tf.sequential();
-      model.add(tf.layers.dense({units:32, activation:"relu", inputShape:[featureSize]}));
-      model.add(tf.layers.dense({units:featureSize, activation:"sigmoid"}));
-      model.compile({optimizer:tf.train.adam(0.02), loss:"binaryCrossentropy"});
-      
-      await model.fit(xs, ys, {epochs: 3, batchSize: 16, shuffle: false});
-      progress.style.width="85%";
-      
-      predictionData = tf.tidy(function(){
-        var input = tf.tensor2d([vectors[vectors.length-1]]);
-        return model.predict(input).dataSync().slice();
-      });
-      xs.dispose(); ys.dispose(); model.dispose();
-      progress.style.width="100%";
-      logTrain("<b>["+(algoType.toUpperCase())+"]</b> Mạng Neural hoàn thành an toàn");
-    } else {
-      predictionData=buildFreqProbs(gameType);
-      progress.style.width="100%";
-    }
-
-    lastPredictionProbs=predictionData.slice();
-    trainCount++;
-    if(isDigit){ _digitRankCursor={}; _rankedCache={key:"",list:null}; }
-
-    var allSets=[];
-    var listEl=document.getElementById("predictionsList");
-    listEl.innerHTML="";
+  var trainDraws=rawDraws.slice(0, Math.max(Math.min(8,rawDraws.length), Math.min(rawDraws.length, win)));
+  var chronological=trainDraws.slice().reverse();
+  logTrain("<b>[Data]</b> Dùng "+chronological.length+"/"+rawDraws.length+" kỳ gần nhất (lần chạy #"+RS.seq+")");
+  var vectors=chronological.map(function(d){
+    var v=new Array(featureSize).fill(0);
     if(isDigit){
-      allSets=pickMax3dTickets(gameType, predictionData, getPredictQty());
+      (d.numbers||[]).forEach(function(s){String(s).split("").forEach(function(ch){
+        var x=parseInt(ch,10); if(x>=0&&x<10) v[x]++;
+      })});
+    } else if(spec.isDice){
+      (d.numbers||[]).slice(0,3).forEach(function(n){
+        var x=parseInt(n,10); if(x>=1&&x<=6) v[x-1]=1;
+      });
     } else {
-      for(var c=0;c<getPredictQty();c++){
-        allSets.push(sampleFromProbs(gameType, predictionData));
-      }
+      var mains=gameType==="lotto535"?d.numbers.slice(0,5):d.numbers.slice(0,6);
+      mains.forEach(function(n){ if(n>=1&&n<=maxNum) v[n-1]=1; });
     }
-    allSets.forEach(function(selected,c){
-      var row=document.createElement("div"); row.className="set-row";
-      row.innerHTML='<span class="set-tag">#'+(c+1)+'</span><div style="display:flex;flex-wrap:wrap;gap:2px">'+renderBalls(selected,gameType)+'</div>';
-      listEl.appendChild(row);
+    return v;
+  });
+  if(vectors.length<2) vectors.push(vectors[0].slice());
+
+  var predictionData;
+  if(algoType==="ensemble"){
+    progress.style.width="20%"; await tf_yield();
+    var pBayes=bayesProbs(vectors,featureSize);
+    var pMarkov=markovProbs(vectors,featureSize);
+    var pRf=rfProbs(vectors,featureSize);
+    var pDense=pBayes;
+    if(window.tf){
+      pDense=await runTfDenseResidual(vectors,featureSize,5,progress,30,88);
+    }
+    predictionData=new Array(featureSize).fill(0).map(function(_,i){
+      return Math.max(0.02, 0.35*pDense[i] + 0.25*pBayes[i] + 0.20*pMarkov[i] + 0.20*pRf[i]);
     });
-    displayResult(allSets[0],gameType,"ai");
-    applyMeterScore(computeDynamicMeter(predictionData,allSets,gameType,rawDraws.length));
-    playResult(); fireworks(); vibratePhone();
-    logTrain("<b style='color:#34d399'>[OK]</b> Hoàn tất huấn luyện AI");
+    predictionData=normMax(predictionData);
+    logTrain("<b>[Ensemble AI]</b> Hợp nhất 35% Residual-Dense + 25% Bayesian + 20% Markov + 20% RF");
+    progress.style.width="92%";
+  } else if(algoType==="bayes"){
+    progress.style.width="40%"; predictionData=bayesProbs(vectors,featureSize);
+    logTrain("<b>[Bayesian]</b> Dirichlet–multinomial · "+vectors.length+" kỳ thật"); progress.style.width="85%";
+  } else if(algoType==="markov"){
+    progress.style.width="40%"; predictionData=markovProbs(vectors,featureSize);
+    logTrain("<b>[Markov]</b> Chuyển trạng thái bậc 1 · "+(vectors.length-1)+" cặp kỳ"); progress.style.width="85%";
+  } else if(algoType==="rf"){
+    progress.style.width="30%"; await tf_yield();
+    predictionData=rfProbs(vectors,featureSize);
+    logTrain("<b>[Random Forest]</b> 21 cây · độ sâu 4 · bagging xác định"); progress.style.width="85%";
+  } else if(algoType==="freq-weighted"){
+    progress.style.width="40%";
+    predictionData=buildFreqProbs(gameType, trainDraws);
+    logTrain("<b>[Freq]</b> Tần suất lịch sử thật");
+    progress.style.width="85%";
+  } else if(window.tf&&algoType==="tf-dense"){
+    progress.style.width="25%";
+    predictionData=await runTfDenseResidual(vectors,featureSize,6,progress,25,92);
+    logTrain("<b>[TF-Dense]</b> Residual 96→48→"+featureSize+" · data thật");
+  } else {
+    predictionData=buildFreqProbs(gameType);
+    logTrain("<b>[Freq]</b> Tần suất thật");
+  }
+
+  progress.style.width="100%";
+  lastPredictionProbs=predictionData.slice();
+  trainCount++;
+
+  var listEl=document.getElementById("predictionsList");
+  listEl.innerHTML="";
+  var qty0=getPredictQty(),tot0=variantTotal(gameType,qty0),v0=RS.variant||0,guard0=0,cycled=false;
+  var allSets=buildSetsDet(gameType, predictionData, qty0, v0, rawDraws);
+  while(RS.sigs.indexOf(canonSig(allSets))>=0&&guard0<tot0){guard0++;v0++;allSets=buildSetsDet(gameType, predictionData, qty0, v0, rawDraws);}
+  if(guard0>=tot0){RS.sigs=[];cycled=true;}
+  RS.sigs.push(canonSig(allSets));RS.variant=v0+1;
+  logTrain("<b>[Bộ số]</b> "+allSets.length+" bộ xác định · cấu hình "+(v0%tot0+1)+"/"+tot0+(cycled?" (quay vòng)":""));
+
+  var meterScore=computeDynamicMeter(predictionData,allSets,gameType,rawDraws.length,v0,trainDraws.length);
+  allSets.forEach(function(selected,c){
+    var row=document.createElement("div"); row.className="set-row";
+    var pc=lastSetScores[c];
+    var bal=!spec.isDigit&&!spec.isDice?Math.round(sumRangeScore(gameType,selected)*100):null;
+    var badgeTxt=(pc!=null?pc+"%":"—")+(bal!=null?" · Σ"+bal+"%":"");
+    row.innerHTML='<span class="set-tag">#'+(c+1)+'</span><div style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">'+renderBalls(selected,gameType)+'</div><span class="set-ai" title="Backtest thật % vượt ngẫu nhiên · Σ% độ cân bằng tổng">'+badgeTxt+'</span>';
+    listEl.appendChild(row);
+  });
+  applySetsScroll(listEl,allSets.length);
+  var ol=document.getElementById("oddsLine");if(ol)ol.textContent=jackpotOddsText(gameType);
+  displayResult(allSets[0],gameType,"ai");
+  if(meterScore==null){resetMeter();var _b=document.getElementById("meterBadge");_b.textContent="CHƯA ĐỦ KỲ BACKTEST";logTrain("<b style='color:#fbbf24'>[Meter]</b> Cần ≥ 21 kỳ thật để backtest");}
+  else{applyMeterScore(meterScore);var bt=lastBacktest;logTrain("<b>[Backtest]</b> "+bt.B+" kỳ thật · TB trùng "+(bt.avgHit.reduce(function(a,b){return a+b},0)/bt.avgHit.length).toFixed(3)+" vs ngẫu nhiên "+(bt.avgExp.reduce(function(a,b){return a+b},0)/bt.avgExp.length).toFixed(3));}
+  playResult(); fireworks(); vibratePhone();
+  logTrain("<b style='color:#34d399'>[OK]</b> Đã sinh "+allSets.length+" bộ số");
   }catch(err){
-    logTrain("<b style='color:#f87171'>[Lỗi]</b> "+(err.message||err));
+    logTrain("<b style='color:#f87171'>[Lỗi train]</b> "+(err&&err.message?err.message:err));
+    try{
+      var fb=buildFreqProbs(gameType);
+      lastPredictionProbs=fb;
+      var fbSets=buildSetsDet(gameType, fb, getPredictQty());
+      var listEl2=document.getElementById("predictionsList");
+      listEl2.innerHTML="";
+      fbSets.forEach(function(selected,c){
+        var row=document.createElement("div"); row.className="set-row";
+        row.innerHTML='<span class="set-tag">#'+(c+1)+'</span><div style="display:flex;flex-wrap:wrap;gap:2px;align-items:center">'+renderBalls(selected,gameType)+'</div>';
+        listEl2.appendChild(row);
+      });
+      applySetsScroll(listEl2,fbSets.length);
+      displayResult(fbSets[0],gameType,"ai");
+      var fbm=computeDynamicMeter(fb,fbSets,gameType,rawDraws.length,0,100);if(fbm!=null)applyMeterScore(fbm);
+      playResult(); fireworks();
+      logTrain("<b>[Fallback]</b> Freq deterministic — vẫn có kết quả");
+    }catch(e2){}
   }finally{
     btn.disabled=false;
     progress.style.width="100%";
@@ -1158,32 +1950,68 @@ async function initLive(){
     if(!fresh||!fresh.length){
       rawDraws=[];
       setLiveStatus(false,"No data");
+      logTrain("<b style='color:#fbbf24'>[Live]</b> Chưa có kỳ thật trên GitHub/Vietlott");
       return;
     }
+    var newId=fresh[0]&&fresh[0].id;
+    if(lastSeenDrawId&&newId&&lastSeenDrawId!==newId){
+      lastPredictionProbs=null;
+      resetMeter();
+      logTrain("<b>[Kỳ mới]</b> "+newId+" → reset Meter");
+    }
+    lastSeenDrawId=newId;
     rawDraws=fresh;
     setLiveStatus(true,rawDraws.length+" kỳ");
-    updateNextDrawPrediction(gameType);
+    var r=resolveAlgo(gameType);
+    document.getElementById("autoAlgoHint").textContent="Model: "+r.algo+" · "+r.reason;
   }catch(e){
     rawDraws=[];
     setLiveStatus(false,"Offline");
+    logTrain("<b style='color:#f87171'>[Lỗi]</b> "+(e.message||e));
   }
 }
+setInterval(async function(){
+  if(document.hidden) return;
+  try{
+    var gt=document.getElementById("gameTypeTf").value;
+    var prev=rawDraws[0]&&rawDraws[0].id;
+    var fresh=await loadLiveData(gt);
+    if(fresh&&fresh.length&&(!prev||fresh[0].id!==prev)){
+      rawDraws=fresh;
+      lastPredictionProbs=null;
+      resetMeter();
+      lastSeenDrawId=fresh[0].id;
+      setLiveStatus(true,rawDraws.length+" kỳ · mới");
+      logTrain("<b>[Kỳ mới]</b> "+fresh[0].id);
+      loadJackpot();
+    }
+  }catch(e){}
+},60000);
 
 window.onload=function(){
+  if(window.__VL_PROFILE) window.__VL_PROFILE.applyProfileToUI(false);
   var qel=document.getElementById("predictQtyVal");
   if(qel) qel.textContent=String(predictQty);
-  updateAlgoSelectionUI();
-  initLive().then(function(){
+  loadJackpot();
+  initLive().then(async function(){
+    var gt0=document.getElementById("gameTypeTf").value;
+    if(gt0==="bingo18") return;
     if(!rawDraws||rawDraws.length<15){
-      logTrain("<b>[Auto]</b> KV < 15 kỳ → tải tự động data công khai…");
-      return refreshPublicData(false);
+      logTrain("<b>[Auto]</b> KV chỉ có "+((rawDraws&&rawDraws.length)||0)+" kỳ (<15) → Worker tự nạp dữ liệu công khai vào KV…");
+      try{
+        var r0=await fetchWithTimeout(WORKER_BASE+"?action=sync-public&game="+encodeURIComponent(gt0)+"&t="+Date.now(),{cache:"no-cache"},25000);
+        var j0=await r0.json();
+        logTrain("<b>[KV]</b> Worker thêm "+(j0.added||0)+" kỳ · tổng "+(j0.total||0)+" kỳ");
+        await initLive();
+      }catch(e){ logTrain("<b style='color:#f87171'>[KV]</b> "+(e.message||e)); }
+      if(!rawDraws||rawDraws.length<15) return refreshPublicData(false);
     }
   });
+  var curP=window.__VL_PROFILE?window.__VL_PROFILE.getActiveProfile():null;
+  if(!(curP&&curP.algo)) try{applyAutoAlgo()}catch(e){}
   if(window.tf) tf.ready().then(function(){logTrain("<b>[TF]</b> "+tf.getBackend())});
-
   setInterval(async function(){
     try{
-      fetch(WORKER_BASE+"?action=sync-public&t="+Date.now()).catch(function(){});
       if(document.hidden) return;
       var gt=document.getElementById("gameTypeTf").value;
       var pub=await fetchPublicJsonl(gt, 40);
@@ -1191,7 +2019,7 @@ window.onload=function(){
       var latest=pub[0].id;
       var cur=rawDraws[0]&&rawDraws[0].id;
       if(latest && latest!==cur){
-        logTrain("<b>[Auto]</b> Phát hiện kỳ mới Public: "+latest);
+        logTrain("<b>[Auto]</b> Kỳ mới Public: "+latest);
         await refreshPublicData(false);
       }
     }catch(e){}
