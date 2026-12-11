@@ -283,9 +283,72 @@ body.light .set-row{background:rgba(0,0,0,.04);}
 .vlp-item.act{border-color:#38bdf8;background:rgba(56,189,248,.14);}
 .vlp-add{display:flex;gap:6px;margin-top:10px;}
 .vlp-add input{flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#0b1220;color:#f1f5f9;font-size:14px;}
-.vlp-btn{padding:7px 11px;border-radius:9px;border:none;font-weight:700;font-size:.72rem;cursor:pointer;background:#38bdf8;color:#0f172a;}
+.vlp-btn{padding:7px 11px;border-radius:9px;border:none;font-weight:700;font-size:.72rem;cursor:pointer;background:#38bdf8;color:#0f1220;}
 .vlp-btn.sec{background:rgba(148,163,184,.2);color:#e2e8f0;}
 .vlp-btn.red{background:rgba(239,68,68,.25);color:#fca5a5;}
+
+/* Popup Hội tụ AI */
+.conv-backdrop{
+  position:fixed;inset:0;z-index:2147481500;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;background:rgba(2,6,23,.72);backdrop-filter:blur(5px);
+}
+.conv-modal{
+  width:100%;max-width:440px;max-height:82dvh;
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:16px;padding:14px;
+  background:#152033;color:#f1f5f9;
+  border:1.5px solid rgba(251,191,36,.45);
+  box-shadow:0 18px 46px rgba(0,0,0,.55);
+}
+body.light .conv-modal{
+  background:#ffffff;color:#1e293b;
+  border-color:rgba(217,119,6,.45);
+  box-shadow:0 18px 46px rgba(15,23,42,.22);
+}
+.conv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.conv-title{margin:0;font-size:.95rem;font-weight:700;color:#fbbf24;}
+body.light .conv-title{color:#b45309;}
+.conv-score{
+  padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:800;
+  background:rgba(52,211,153,.18);color:#34d399;border:1px solid rgba(52,211,153,.4);
+}
+body.light .conv-score{background:rgba(5,150,105,.12);color:#047857;border-color:rgba(5,150,105,.35);}
+.conv-game{font-size:.74rem;font-weight:600;opacity:.85;margin-bottom:8px;}
+.conv-list{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  display:flex;flex-direction:column;gap:6px;padding-right:2px;
+}
+.conv-item{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:7px 8px;border-radius:10px;
+  background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.18);
+}
+body.light .conv-item{
+  background:#f8fafc;border-color:rgba(15,23,42,.12);
+}
+.conv-item.hot{
+  background:rgba(251,191,36,.16);border:1.5px solid #fbbf24;
+  box-shadow:0 0 12px rgba(251,191,36,.18);
+}
+body.light .conv-item.hot{
+  background:rgba(254,243,199,.95);border-color:#d97706;
+}
+.conv-tag{font-size:.64rem;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(251,191,36,.18);color:#fbbf24;}
+body.light .conv-tag{background:rgba(217,119,6,.14);color:#92400e;}
+.conv-pct{
+  margin-left:auto;font-size:.68rem;font-weight:800;
+  padding:2px 8px;border-radius:999px;
+  background:rgba(148,163,184,.18);color:#e2e8f0;
+}
+body.light .conv-pct{background:rgba(15,23,42,.08);color:#334155;}
+.conv-item.hot .conv-pct{background:#fbbf24;color:#111;}
+body.light .conv-item.hot .conv-pct{background:#d97706;color:#fff;}
+.conv-foot{margin-top:10px;display:flex;justify-content:flex-end;}
+.conv-close{
+  padding:8px 16px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--btn);color:#111;font-weight:700;font-family:inherit;font-size:.76rem;
+}
 </style>
 </head>
 <body>
@@ -1287,6 +1350,101 @@ function applyMeterScore(score){
   else if(lastRealJackpotBillion!=null) jv.textContent=lastRealJackpotBillion.toFixed(1)+" tỷ";
 }
 
+/* ========== POPUP HỘI TỤ AI (HIỆN KHI METER > 80%) ========== */
+var _convKeyListenerBound=false;
+function closeConvergencePopup(){
+  var existing=document.getElementById("vl-convergence-popup");
+  if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
+}
+function openConvergencePopup(meterScore, gameType, sets){
+  closeConvergencePopup();
+  if(typeof meterScore!=="number"||!isFinite(meterScore)||meterScore<=80) return;
+  var gName=GAME_NAMES[gameType]||gameType||"";
+  var safeSets=Array.isArray(sets)?sets:[];
+
+  var backdrop=document.createElement("div");
+  backdrop.id="vl-convergence-popup";
+  backdrop.className="conv-backdrop";
+  backdrop.setAttribute("role","dialog");
+  backdrop.setAttribute("aria-modal","true");
+  backdrop.setAttribute("aria-label","Hội tụ AI");
+  backdrop.addEventListener("click",function(ev){
+    if(ev.target===backdrop) closeConvergencePopup();
+  });
+
+  var modal=document.createElement("div");
+  modal.className="conv-modal";
+
+  var head=document.createElement("div");
+  head.className="conv-head";
+  var hTitle=document.createElement("h3");
+  hTitle.className="conv-title";
+  hTitle.textContent="✨ Hội tụ AI";
+  var hScore=document.createElement("span");
+  hScore.className="conv-score";
+  hScore.textContent="Hội tụ AI: "+Math.round(meterScore)+"%";
+  head.appendChild(hTitle);
+  head.appendChild(hScore);
+
+  var gLine=document.createElement("div");
+  gLine.className="conv-game";
+  gLine.textContent="Game: "+gName;
+
+  var list=document.createElement("div");
+  list.className="conv-list";
+  safeSets.forEach(function(set, idx){
+    var rawPct=(Array.isArray(lastSetScores)&&typeof lastSetScores[idx]==="number"&&isFinite(lastSetScores[idx]))?Math.round(lastSetScores[idx]):null;
+    var isHot=rawPct!=null && rawPct>80;
+
+    var row=document.createElement("div");
+    row.className="conv-item"+(isHot?" hot":"");
+
+    var tag=document.createElement("span");
+    tag.className="conv-tag";
+    tag.textContent=(isHot?"★ #":" #").trim()+(idx+1);
+
+    var ballsWrap=document.createElement("div");
+    ballsWrap.style.cssText="display:flex;flex-wrap:wrap;gap:2px;align-items:center";
+    ballsWrap.innerHTML=renderBalls(set, gameType);
+
+    var pctEl=document.createElement("span");
+    pctEl.className="conv-pct";
+    pctEl.textContent=(rawPct!=null?(rawPct+"%"):"—")+(isHot?" ★":"");
+
+    row.appendChild(tag);
+    row.appendChild(ballsWrap);
+    row.appendChild(pctEl);
+    list.appendChild(row);
+  });
+
+  var foot=document.createElement("div");
+  foot.className="conv-foot";
+  var closeBtn=document.createElement("button");
+  closeBtn.type="button";
+  closeBtn.className="conv-close";
+  closeBtn.textContent="Đóng";
+  closeBtn.addEventListener("click",closeConvergencePopup);
+  foot.appendChild(closeBtn);
+
+  modal.appendChild(head);
+  modal.appendChild(gLine);
+  modal.appendChild(list);
+  modal.appendChild(foot);
+  backdrop.appendChild(modal);
+  document.body.appendChild(backdrop);
+
+  if(!_convKeyListenerBound){
+    _convKeyListenerBound=true;
+    document.addEventListener("keydown",function(ev){
+      if(ev.key==="Escape"||ev.key==="Esc"||ev.keyCode===27){
+        if(document.getElementById("vl-convergence-popup")){
+          closeConvergencePopup();
+        }
+      }
+    });
+  }
+}
+
 function setLiveStatus(ok,text,isErr){
   var el=document.getElementById("dataStatus");
   el.classList.toggle("ok",!!ok);
@@ -1916,6 +2074,11 @@ async function trainAndPredict(){
   else{applyMeterScore(meterScore);var bt=lastBacktest;logTrain("<b>[Backtest]</b> "+bt.B+" kỳ thật · TB trùng "+(bt.avgHit.reduce(function(a,b){return a+b},0)/bt.avgHit.length).toFixed(3)+" vs ngẫu nhiên "+(bt.avgExp.reduce(function(a,b){return a+b},0)/bt.avgExp.length).toFixed(3));}
   playResult(); fireworks(); vibratePhone();
   logTrain("<b style='color:#34d399'>[OK]</b> Đã sinh "+allSets.length+" bộ số");
+  try{
+    if(meterScore!=null && meterScore>80){
+      openConvergencePopup(meterScore, gameType, allSets);
+    }
+  }catch(popErr){}
   }catch(err){
     logTrain("<b style='color:#f87171'>[Lỗi train]</b> "+(err&&err.message?err.message:err));
     try{
@@ -1934,6 +2097,11 @@ async function trainAndPredict(){
       var fbm=computeDynamicMeter(fb,fbSets,gameType,rawDraws.length,0,100);if(fbm!=null)applyMeterScore(fbm);
       playResult(); fireworks();
       logTrain("<b>[Fallback]</b> Freq deterministic — vẫn có kết quả");
+      try{
+        if(fbm!=null && fbm>80){
+          openConvergencePopup(fbm, gameType, fbSets);
+        }
+      }catch(popErr2){}
     }catch(e2){}
   }finally{
     btn.disabled=false;
